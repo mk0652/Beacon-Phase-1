@@ -30,17 +30,13 @@ def _whole(name: str, default: int, low: int = 1) -> int:
 
 
 # Language model. Keys are read from the environment by the adapter that needs them and are never kept here.
-LLM_PROVIDER = _text("LLM_PROVIDER", "openai").lower()
+LLM_PROVIDER = _text("LLM_PROVIDER", "gemini").lower()
 LLM_MAX_TOOL_ROUNDS = _whole("LLM_MAX_TOOL_ROUNDS", 24)             # times the model may call tools and be asked again, per request
 LLM_MAX_TOOL_CALLS = _whole("LLM_MAX_TOOL_CALLS", 80)               # tool calls in total, per request
 LLM_TIMEOUT_SECONDS = _whole("LLM_TIMEOUT_SECONDS", 300, 5)         # each call to the provider
 LLM_MAX_RETRIES = _whole("LLM_MAX_RETRIES", 2, 0)
 LLM_MAX_OUTPUT_TOKENS = _whole("LLM_MAX_OUTPUT_TOKENS", 32000, 1000)      # each answer, reasoning included
 GEMINI_MODEL = _text("GEMINI_MODEL", "gemini-2.5-flash")
-OPENAI_MODEL = _text("OPENAI_MODEL", "gpt-6.2-sol")
-OPENAI_REASONING_EFFORT = _text("OPENAI_REASONING_EFFORT", "medium").lower()
-ANTHROPIC_MODEL = _text("ANTHROPIC_MODEL", "claude-opus-5-6")
-ANTHROPIC_EFFORT = _text("ANTHROPIC_EFFORT", "medium").lower()
 AGENTS_ON = _text("BEACON_AGENTS", "on").lower() != "off"
 DEMO_DIR = Path(os.getenv("DEMO_DIR", ROOT / "demo_data"))
 WEB_DIR = ROOT / "web" / "dist"
