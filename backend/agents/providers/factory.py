@@ -4,13 +4,11 @@ from __future__ import annotations
 import time
 
 from ... import settings
-from .anthropic import AnthropicProvider
 from .base import AUTH, CONNECTION, MODEL, QUOTA, RATE, SERVER, TIMEOUT, Provider, ProviderError
 from .gemini import GeminiProvider
-from .openai import OpenAIProvider
 
-PROVIDERS: dict[str, type[Provider]] = {p.name: p for p in (OpenAIProvider, AnthropicProvider, GeminiProvider)}
-LABELS = {**{n: p.label for n, p in PROVIDERS.items()}, "claude": "Claude"}
+PROVIDERS: dict[str, type[Provider]] = {"gemini": GeminiProvider}
+LABELS = {"gemini": GeminiProvider.label}
 
 
 def get_provider() -> Provider:
