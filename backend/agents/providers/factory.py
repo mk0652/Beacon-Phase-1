@@ -1,4 +1,4 @@
-"""Choose the provider named by LLM_PROVIDER. To add one, write an adapter and list it here."""
+"""Choose the provider named by LLM_PROVIDER."""
 from __future__ import annotations
 
 import time
@@ -6,10 +6,11 @@ import time
 from ... import settings
 from .anthropic import AnthropicProvider
 from .base import AUTH, CONNECTION, MODEL, QUOTA, RATE, SERVER, TIMEOUT, Provider, ProviderError
+from .gemini import GeminiProvider
 from .openai import OpenAIProvider
 
-PROVIDERS: dict[str, type[Provider]] = {p.name: p for p in (OpenAIProvider, AnthropicProvider)}
-LABELS = {**{n: p.label for n, p in PROVIDERS.items()}, "claude": "Claude"}       # "claude" is in records made before providers existed
+PROVIDERS: dict[str, type[Provider]] = {p.name: p for p in (OpenAIProvider, AnthropicProvider, GeminiProvider)}
+LABELS = {**{n: p.label for n, p in PROVIDERS.items()}, "claude": "Claude"}
 
 
 def get_provider() -> Provider:
@@ -18,7 +19,7 @@ def get_provider() -> Provider:
     return PROVIDERS[settings.LLM_PROVIDER]()
 
 
-DOWN = {AUTH, CONNECTION, MODEL, QUOTA, RATE, SERVER, TIMEOUT}      # the service, rather than one request, is the problem
+DOWN = {AUTH, CONNECTION, MODEL, QUOTA, RATE, SERVER, TIMEOUT}
 _seen: dict = {"until": 0.0, "state": "configured", "problem": ""}
 
 
@@ -27,7 +28,6 @@ def remember(state: str, problem: str = "", seconds: int = 300):
 
 
 def note_run(kind: str = "", problem: str = ""):
-    """What a real agent run showed about the service."""
     if not kind:
         remember("connected")
     elif kind in DOWN:
@@ -35,8 +35,6 @@ def note_run(kind: str = "", problem: str = ""):
 
 
 def status(check: bool = False) -> dict:
-    """What the screens may know: never a key, nor any part of one. check=True contacts the provider, at most every few minutes.
-    state: off | not_configured | configured (not tried yet) | connected | unavailable. on: the agent may be asked."""
     try:
         p = get_provider()
     except ValueError as e:
