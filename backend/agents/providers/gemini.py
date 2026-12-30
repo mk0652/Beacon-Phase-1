@@ -80,8 +80,9 @@ class _Conversation(B.Conversation):
                 return [gemini_schema(x) for x in schema]
             if not isinstance(schema, dict):
                 return schema
-            return {k: gemini_schema(v) for k, v in schema.items()
-                    if k not in ("additionalProperties", "$schema", "$id", "title")}
+            supported = {"type", "nullable", "required", "format", "description",
+                         "properties", "items", "enum", "anyOf", "ref", "defs"}
+            return {k: gemini_schema(v) for k, v in schema.items() if k in supported}
         self.tools = [types.Tool(function_declarations=[
             types.FunctionDeclaration(
                 name=t["name"],
@@ -101,7 +102,8 @@ class _Conversation(B.Conversation):
         for r in results:
             payload = {"result": r.content} if not r.failed else {"error": r.content}
             parts.append(self.types.Part.from_function_response(name=r.call.name, response=payload))
-        self.contents.append(self.types.Content(role="tool", parts=parts))
+        # GenerateContent expects function responses as a user turn.
+        self.contents.append(self.types.Content(role="user", parts=parts))
 
     def ask(self):
         from google.genai import types
