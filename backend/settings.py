@@ -36,6 +36,7 @@ LLM_MAX_TOOL_CALLS = _whole("LLM_MAX_TOOL_CALLS", 80)               # tool calls
 LLM_TIMEOUT_SECONDS = _whole("LLM_TIMEOUT_SECONDS", 300, 5)         # each call to the provider
 LLM_MAX_RETRIES = _whole("LLM_MAX_RETRIES", 2, 0)
 LLM_MAX_OUTPUT_TOKENS = _whole("LLM_MAX_OUTPUT_TOKENS", 32000, 1000)      # each answer, reasoning included
+GEMINI_MODEL = _text("GEMINI_MODEL", "gemini-2.5-flash")
 OPENAI_MODEL = _text("OPENAI_MODEL", "gpt-6.2-sol")
 OPENAI_REASONING_EFFORT = _text("OPENAI_REASONING_EFFORT", "medium").lower()
 ANTHROPIC_MODEL = _text("ANTHROPIC_MODEL", "claude-opus-5-6")
