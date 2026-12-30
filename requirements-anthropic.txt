@@ -1,0 +1,3 @@
+# Only for LLM_PROVIDER=anthropic
+-r requirements.txt
+anthropic==2.25.0

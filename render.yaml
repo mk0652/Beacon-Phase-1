@@ -1,0 +1,36 @@
+# Render blueprint for a demo: one web service and one Postgres database, both on Render's free plans.
+# To keep it running without the free limits, change the two plans. See section 3 of docs/Beacon_Guide.md.
+databases:
+  - name: beacon-db
+    plan: free                 # 1 GB. Render deletes it after 30 days plus 14 days of grace unless you upgrade
+    ipAllowList: []            # no access from the public internet, only from the service below
+services:
+  - type: web
+    name: beacon
+    runtime: docker
+    plan: free                 # 512 MB. Sleeps after 15 minutes without visitors
+    numInstances: 1            # keep at 1, see "Known limits" in docs/Beacon_Guide.md
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: beacon-db, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SETUP_CODE
+        generateValue: true    # copy it from the dashboard for the first sign-up
+      - key: BEACON_WORKERS
+        value: "1"             # one job at a time, to stay within 512 MB
+      - key: MAX_UPLOAD_MB
+        value: "30"
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_API_KEY
+        sync: false            # you are asked for it when the blueprint is created. Never write it in this file
+      - key: OPENAI_MODEL
+        value: gpt-6.2-sol
+      - key: OPENAI_REASONING_EFFORT
+        value: medium
+      - key: LLM_MAX_TOOL_ROUNDS
+        value: "24"
+      - key: LLM_TIMEOUT_SECONDS
+        value: "300"

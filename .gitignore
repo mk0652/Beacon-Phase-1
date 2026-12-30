@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+__pycache__/
+.pytest_cache/
+.venv/
+.dev_secret
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
