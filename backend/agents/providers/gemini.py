@@ -41,7 +41,7 @@ class GeminiProvider(B.Provider):
         from google.genai import errors
         status = getattr(e, "code", None) or getattr(e, "status_code", None)
         msg = str(e).lower()
-        log.error("gemini error status=%s type=%s", status, type(e).__name__)
+        log.error("gemini error status=%s type=%s detail=%s", status, type(e).__name__, B.redact(e))
         if isinstance(e, TimeoutError) or "timeout" in type(e).__name__.lower():
             return B.ProviderError(B.TIMEOUT, f"Gemini did not answer within {seconds or settings.LLM_TIMEOUT_SECONDS} seconds. Try again.")
         if status in (401, 403) or "api key" in msg or "permission" in msg:
@@ -73,11 +73,20 @@ class _Conversation(B.Conversation):
         self.p = provider
         self.types = types
         self._system = system
+        # Gemini accepts a narrower OpenAPI subset than Beacon's JSON Schema.
+        # Strip unsupported JSON Schema metadata recursively before declaration.
+        def gemini_schema(schema):
+            if isinstance(schema, list):
+                return [gemini_schema(x) for x in schema]
+            if not isinstance(schema, dict):
+                return schema
+            return {k: gemini_schema(v) for k, v in schema.items()
+                    if k not in ("additionalProperties", "$schema", "$id", "title")}
         self.tools = [types.Tool(function_declarations=[
             types.FunctionDeclaration(
                 name=t["name"],
                 description=t["description"],
-                parameters_json_schema=t["input_schema"],
+                parameters_json_schema=gemini_schema(t["input_schema"]),
             ) for t in tools
         ])] if tools else None
         self.contents = []
