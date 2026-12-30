@@ -72,6 +72,7 @@ class _Conversation(B.Conversation):
         from google.genai import types
         self.p = provider
         self.types = types
+        self._system = system
         self.tools = [types.Tool(function_declarations=[
             types.FunctionDeclaration(
                 name=t["name"],
