@@ -82,7 +82,17 @@ class _Conversation(B.Conversation):
                 return schema
             supported = {"type", "nullable", "required", "format", "description",
                          "properties", "items", "enum", "anyOf", "ref", "defs"}
-            return {k: gemini_schema(v) for k, v in schema.items() if k in supported}
+            out = {}
+            for k, v in schema.items():
+                if k not in supported:
+                    continue
+                if k in ("properties", "defs") and isinstance(v, dict):
+                    # These dictionaries are keyed by user-defined property/definition
+                    # names; preserve those names and normalize each child schema.
+                    out[k] = {name: gemini_schema(child) for name, child in v.items()}
+                else:
+                    out[k] = gemini_schema(v)
+            return out
         self.tools = [types.Tool(function_declarations=[
             types.FunctionDeclaration(
                 name=t["name"],
