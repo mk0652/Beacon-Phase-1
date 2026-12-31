@@ -82,7 +82,7 @@ function Home() {
   return <>
     {section === null ? <section className="home-choice home-launch" aria-label="Choose a workspace">
       <div className="launch-copy">
-        <div className="launch-brand"><Logo /><span className="launch-brand-line"/></div>
+        
         <span className="home-kicker">MARKETING INSIGHTS WORKSPACE</span>
         <h1>Understand performance. <span>See what moves it.</span></h1>
         <p className="launch-description">A connected workspace to explore marketing performance, understand what drives results, and turn measurement into confident decisions.</p>
