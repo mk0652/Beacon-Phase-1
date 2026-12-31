@@ -165,7 +165,9 @@ def add_file(s, w, filename: str, content: bytes, actor: str) -> list[File]:
             name = f"{base} ({k})"; k += 1
         have.add(name)
         cfg = ingest.suggest(base, df)
-        f = File(workflow_id=w.id, name=name, source_name=filename, rows=len(df), config=cfg, profile=ingest.profile(df, cfg), blob=to_parquet(df))
+        prof = ingest.profile(df, cfg)
+        prof["suggested_config"] = copy.deepcopy(cfg)
+        f = File(workflow_id=w.id, name=name, source_name=filename, rows=len(df), config=cfg, profile=prof, blob=to_parquet(df))
         s.add(f); out.append(f)
     touch(w, "data", "Data files changed")
     record(s, w, actor, "data", f"Added {', '.join(f.name for f in out)}")
@@ -178,7 +180,10 @@ def set_file_config(s, w, f: File, cfg: dict, actor: str, reason="", by_agent=Fa
     cfg = ingest.validate_config(df, copy.deepcopy(cfg))
     ch = [{**c, "path": f"{f.name}.{c['path']}"} for c in diff(f.config, cfg)]
     if ch:
-        f.config = cfg; f.profile = ingest.profile(df, cfg)
+        f.config = cfg
+        prof = ingest.profile(df, cfg)
+        prof["suggested_config"] = copy.deepcopy(f.profile.get("suggested_config", f.config))
+        f.profile = prof
         touch(w, "data", "Data files changed")
         record(s, w, actor, "data", f"Changed how {f.name} is read", ch, reason, by_agent)
 
