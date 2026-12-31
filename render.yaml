@@ -21,7 +21,7 @@ services:
       - key: BEACON_WORKERS
         value: "1"             # one job at a time, to stay within 512 MB
       - key: MAX_UPLOAD_MB
-        value: "30"
+        value: "100"
       - key: LLM_PROVIDER
         value: gemini
       - key: GEMINI_API_KEY
