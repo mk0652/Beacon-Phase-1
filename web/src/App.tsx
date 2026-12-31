@@ -53,8 +53,23 @@ function Password({ close }: any) {
 
 function Home() {
   const [d, err, again] = useLoad(() => api("/home"), []);
-  const [section, setSection] = useState<"insights" | "measure" | null>(null);
-  const [measure, setMeasure] = useState<"mmm" | "mta" | "test-control" | "existing" | null>(null);
+  const readHomeRoute = () => {
+    const parts = location.hash.replace(/^#\\/?/, "").split("/");
+    const section = parts[0] === "measure" || parts[0] === "insights" ? parts[0] as "measure" | "insights" : null;
+    const measure = section === "measure" && ["mmm", "mta", "test-control", "existing"].includes(parts[1]) ? parts[1] as "mmm" | "mta" | "test-control" | "existing" : null;
+    return { section, measure };
+  };
+  const initialRoute = readHomeRoute();
+  const [section, setSection] = useState<"insights" | "measure" | null>(initialRoute.section);
+  const [measure, setMeasure] = useState<"mmm" | "mta" | "test-control" | "existing" | null>(initialRoute.measure);
+  const navigateHome = (nextSection: "insights" | "measure" | null, nextMeasure: "mmm" | "mta" | "test-control" | "existing" | null = null) => {
+    setSection(nextSection); setMeasure(nextMeasure);
+    location.hash = nextSection ? "#/" + nextSection + (nextMeasure ? "/" + nextMeasure : "") : "#/";
+  };
+  useEffect(() => {
+    const sync = () => { const route = readHomeRoute(); setSection(route.section); setMeasure(route.measure); };
+    addEventListener("hashchange", sync); return () => removeEventListener("hashchange", sync);
+  }, []);
   const [open, setOpen] = useState<any>(null); const [old, setOld] = useState(false);
   const { act } = useAct();
   if (err) return <Note kind="bad">{err}</Note>;
@@ -74,12 +89,12 @@ function Home() {
         <div className="home-footnote"><span/> Built for better marketing decisions</div>
       </div>
       <div className="home-destinations launch-destinations" aria-label="Choose a workspace">
-        <button className="home-destination launch-insights" onClick={() => setSection("insights")}>
+        <button className="home-destination launch-insights" onClick={() => navigateHome("insights")}>
           <span className="destination-icon"><BarChart3 size={23}/></span>
           <span className="destination-copy"><b>Insights</b><small>Explore results, performance trends and recommendations across your measurement portfolio.</small></span>
           <span className="destination-arrow">↗</span>
         </button>
-        <button className="home-destination launch-measure" onClick={() => setSection("measure")}>
+        <button className="home-destination launch-measure" onClick={() => navigateHome("measure")}>
           <span className="destination-icon"><Calculator size={23}/></span>
           <span className="destination-copy"><b>Measure</b><small>Create and manage MMM workflows, with MTA and Test &amp; Control pathways planned.</small></span>
           <span className="destination-arrow">↗</span>
@@ -87,13 +102,13 @@ function Home() {
       </div>
     </section> : <>
     <div className="home-nav">
-      <button onClick={() => { setSection(null); setMeasure(null); }}>← Back</button>
-      <button aria-current={section === "insights" ? "page" : undefined} onClick={() => { setSection("insights"); setMeasure(null); }}>Insights</button>
-      <button aria-current={section === "measure" ? "page" : undefined} onClick={() => { setSection("measure"); setMeasure(null); }}>Measure</button>
+      <button onClick={() => navigateHome(null)}>← Back</button>
+      <button aria-current={section === "insights" ? "page" : undefined} onClick={() => navigateHome("insights")}>Insights</button>
+      <button aria-current={section === "measure" ? "page" : undefined} onClick={() => navigateHome("measure")}>Measure</button>
     </div>
     {section === "insights" ? <>
       <section className="insights-hero">
-        <div className="insights-hero-copy"><span className="section-eyebrow"><Sparkles size={13}/> PERFORMANCE WORKSPACE</span><h1>Insights</h1><p>A clear view of the measurement work in motion. Track workflow health today, with cross-project intelligence and evidence-led recommendations as the next layer.</p><div className="insights-hero-actions"><Btn kind="primary" icon={<Plus size={16}/>} onClick={() => { setSection("measure"); setMeasure("mmm"); }}>Start an MMM workflow</Btn><span><Layers3 size={15}/> One place for your measurement portfolio</span></div></div>
+        <div className="insights-hero-copy"><span className="section-eyebrow"><Sparkles size={13}/> PERFORMANCE WORKSPACE</span><h1>Insights</h1><p>A clear view of the measurement work in motion. Track workflow health today, with cross-project intelligence and evidence-led recommendations as the next layer.</p><div className="insights-hero-actions"><Btn kind="primary" icon={<Plus size={16}/>} onClick={() => navigateHome("measure", "mmm")}>Start an MMM workflow</Btn><span><Layers3 size={15}/> One place for your measurement portfolio</span></div></div>
         <div className="insights-hero-art" aria-hidden="true"><div className="insight-art-top"><span>BEACON / OVERVIEW</span><span className="art-live-dot">WORKSPACE</span></div><div className="art-bars"><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="art-baseline"><span>PROJECT ACTIVITY</span><b>{d.workflows.length} workflows</b></div><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/></div>
       </section>
       <section className="insight-strip" aria-label="Workflow overview"><div><small>Active workflows</small><b>{activeCount}</b><span>In progress</span></div><div><small>Completed workflows</small><b>{completeCount}</b><span>All stages approved</span></div><div><small>Need review</small><b>{reviewCount}</b><span>Have stages to re-check</span></div></section>
@@ -102,17 +117,17 @@ function Home() {
     </> : <section className="measure-page">
       <section className="measure-hero"><div><span className="section-eyebrow"><Layers3 size={13}/> MEASUREMENT STUDIO</span><h1>Measure</h1><p>Choose the method that matches your business question. Each workspace is designed to take you from inputs and assumptions to defensible measurement outputs.</p></div><div className="measure-hero-aside"><span className="aside-label">AVAILABLE NOW</span><b>Marketing Mix Modelling</b><small>Build, run and review an end-to-end MMM workflow.</small></div></section>
       {!measure ? <><div className="method-heading"><div><h2>Choose a measurement method</h2><p>Start with the question you need to answer.</p></div><span>03 METHODS</span></div><div className="measure-grid">
-        <button className="measure-card method-ready" onClick={() => setMeasure("mmm")}><span className="method-card-top"><span className="method-icon"><BarChart3 size={22}/></span><span className="method-status ready"><i/> AVAILABLE</span></span><span className="measure-index">01 / MIX &amp; ROI</span><h2>Marketing Mix Modelling</h2><p>Quantify channel contribution, incremental impact and ROI. Explore response curves and inform budget allocation.</p><span className="method-tags"><i>Channel impact</i><i>ROI</i><i>Scenarios</i></span><b className="method-cta">Open MMM workspace <ArrowUpRight size={16}/></b></button>
-        <button className="measure-card method-planned" onClick={() => setMeasure("mta")}><span className="method-card-top"><span className="method-icon"><Route size={22}/></span><span className="method-status planned">PLANNED</span></span><span className="measure-index">02 / JOURNEY &amp; TOUCHPOINTS</span><h2>Multi-Touch Attribution</h2><p>Understand how interactions contribute across the customer journey and where touchpoints assist conversion.</p><span className="method-tags"><i>Touchpoints</i><i>Journey paths</i></span><b className="method-cta">Explore method <ArrowUpRight size={16}/></b></button>
-        <button className="measure-card method-planned" onClick={() => setMeasure("test-control")}><span className="method-card-top"><span className="method-icon"><FlaskConical size={22}/></span><span className="method-status planned">PLANNED</span></span><span className="measure-index">03 / INCREMENTALITY</span><h2>Test &amp; Control</h2><p>Estimate campaign lift by comparing outcomes across appropriately designed test and control groups.</p><span className="method-tags"><i>Incrementality</i><i>Lift</i></span><b className="method-cta">Explore method <ArrowUpRight size={16}/></b></button>
+        <button className="measure-card method-ready" onClick={() => navigateHome("measure", "mmm")}><span className="method-card-top"><span className="method-icon"><BarChart3 size={22}/></span><span className="method-status ready"><i/> AVAILABLE</span></span><span className="measure-index">01 / MIX &amp; ROI</span><h2>Marketing Mix Modelling</h2><p>Quantify channel contribution, incremental impact and ROI. Explore response curves and inform budget allocation.</p><span className="method-tags"><i>Channel impact</i><i>ROI</i><i>Scenarios</i></span><b className="method-cta">Open MMM workspace <ArrowUpRight size={16}/></b></button>
+        <button className="measure-card method-planned" onClick={() => navigateHome("measure", "mta")}><span className="method-card-top"><span className="method-icon"><Route size={22}/></span><span className="method-status planned">PLANNED</span></span><span className="measure-index">02 / JOURNEY &amp; TOUCHPOINTS</span><h2>Multi-Touch Attribution</h2><p>Understand how interactions contribute across the customer journey and where touchpoints assist conversion.</p><span className="method-tags"><i>Touchpoints</i><i>Journey paths</i></span><b className="method-cta">Explore method <ArrowUpRight size={16}/></b></button>
+        <button className="measure-card method-planned" onClick={() => navigateHome("measure", "test-control")}><span className="method-card-top"><span className="method-icon"><FlaskConical size={22}/></span><span className="method-status planned">PLANNED</span></span><span className="measure-index">03 / INCREMENTALITY</span><h2>Test &amp; Control</h2><p>Estimate campaign lift by comparing outcomes across appropriately designed test and control groups.</p><span className="method-tags"><i>Incrementality</i><i>Lift</i></span><b className="method-cta">Explore method <ArrowUpRight size={16}/></b></button>
       </div><div className="measure-guidance"><span className="guidance-icon"><Sparkles size={18}/></span><div><b>Not sure where to start?</b><p>Use MMM for the combined impact of marketing channels over time. Use attribution to study touchpoint journeys, or test &amp; control to estimate the lift from a defined intervention.</p></div></div></> : <div className="measure-detail">
-        <button className="link" onClick={() => setMeasure(null)}>← All measurement approaches</button>
+        <button className="link" onClick={() => navigateHome("measure")}>← All measurement approaches</button>
         <h2>{measure === "mmm" ? "Marketing Mix Modelling" : measure === "mta" ? "Multi-Touch Attribution" : "Test & Control"}</h2>
         {measure === "mmm" ? <>
           <p>Start a new MMM workflow or open an existing one.</p>
           <div className="measure-actions">
             <button className="measure-action" onClick={() => setOpen({})}><span className="measure-index">01</span><h3>New workflow</h3><p>Create a new brand workspace and configure a fresh MMM analysis.</p><b>Set up new workflow →</b></button>
-            <button className="measure-action" onClick={() => setMeasure("existing")}><span className="measure-index">02</span><h3>Existing workflow</h3><p>Continue an analysis, review its progress or revisit model outputs.</p><b>Browse existing workflows →</b></button>
+            <button className="measure-action" onClick={() => navigateHome("measure", "existing")}><span className="measure-index">02</span><h3>Existing workflow</h3><p>Continue an analysis, review its progress or revisit model outputs.</p><b>Browse existing workflows →</b></button>
           </div>
         </> : measure === "existing" ? <>
           <p>Select an existing MMM workflow to continue.</p>
