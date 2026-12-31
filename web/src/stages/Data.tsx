@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, FileSpreadsheet, Trash2, Upload } from "lucide-react";
+import { ChevronRight, FileSpreadsheet, Trash2, Upload } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, big, clone, month, nice, num, same } from "../api";
 import { Btn, Card, Chips, Empty, Field, Note, Select, Text, Toggle, useAct, useLoad, useToast } from "../ui";
