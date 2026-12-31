@@ -564,3 +564,65 @@ input:focus,select:focus,textarea:focus{border-color:#6d98d0;box-shadow:0 0 0 3p
 .home-launch .launch-destinations .destination-arrow{margin-left:auto;align-self:center;font-size:23px;color:#397c6d}
 @media(max-width:900px){.home-launch{grid-template-columns:1fr;gap:32px;max-width:760px;padding:30px 22px 46px}.home-launch .launch-brand{margin-bottom:34px}.home-launch .launch-destinations{grid-template-columns:1fr 1fr;padding:14px}.home-launch .launch-destinations .home-destination{min-height:165px;padding:17px;align-items:flex-start;flex-wrap:wrap}.home-launch .launch-destinations .destination-arrow{margin-left:auto}}
 @media(max-width:600px){.home-launch{padding:20px 2px 32px;gap:25px}.home-launch .launch-copy h1{font-size:38px}.home-launch .launch-destinations{grid-template-columns:1fr;padding:12px;gap:10px}.home-launch .launch-destinations .home-destination{min-height:104px;padding:15px;align-items:center;flex-wrap:nowrap}.home-launch .launch-destinations .destination-copy b{font-size:17px}.home-launch .launch-destinations .destination-icon{width:42px;height:42px;flex-basis:42px}}
+
+/* BEACON DESIGN SYSTEM — shared foundations for every route and workflow */
+:root{
+  --ink:#17243a;--mute:#66758a;--line:#e1e7ef;--bg:#f5f7fa;--card:#ffffff;
+  --blue:#2857a5;--blue-d:#1d4388;--soft:#edf3fc;--nav:#142033;--teal:#5a9bc8;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;
+  --shadow-sm:0 2px 8px rgba(24,43,70,.05);
+  --shadow-md:0 8px 24px rgba(24,43,70,.07);
+  --space-unit:4px;
+}
+html{background:var(--bg)}
+body{font-family:"DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{color:var(--ink);letter-spacing:-.025em}
+h1{font-weight:720}h2{font-weight:680}h3{font-weight:650}
+small,.muted{color:var(--mute)}
+button,input,select,textarea{font-family:inherit}
+button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+:focus-visible{outline:2px solid #6e9bd5;outline-offset:2px}
+input,select,textarea{border-color:#d5deea;border-radius:var(--radius-sm);background:#fff;min-height:36px}
+input:hover,select:hover,textarea:hover{border-color:#b9c8db}
+input:focus,select:focus,textarea:focus{border-color:#6d98d0;box-shadow:0 0 0 3px rgba(40,87,165,.10);outline:0}
+.btn{min-height:34px;border-radius:var(--radius-sm);border-color:#d5deea;background:#fff;color:#2d405b;box-shadow:none}
+.btn:hover:not(:disabled){background:#f4f7fb;border-color:#b9c8db}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 2px 5px rgba(40,87,165,.16)}
+.btn.primary:hover:not(:disabled){background:var(--blue-d);border-color:var(--blue-d)}
+.btn.ghost{color:#53657e}
+.icon{border-radius:var(--radius-sm)}
+.card,.modal,.panel,.wf{border-color:var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);background:var(--card)}
+.card{padding:18px}
+.card>header{border-bottom:1px solid transparent}
+.page{max-width:1320px;padding:28px 32px 48px}
+.work{background:var(--bg)}
+.work>main{padding:28px 32px;min-width:0}
+.side{background:var(--nav);border-right:1px solid #26364e;padding:18px 12px}
+.side .logo{margin:3px 0 18px}
+.side button{min-height:36px;border-radius:var(--radius-sm);padding:9px 11px;color:#d9e2f0}
+.side button:hover{background:#1c2d47}
+.side [aria-current]{background:#263c5d;box-shadow:inset 2px 0 #8eb9ed;color:#fff}
+.side .back{margin-bottom:12px}
+.head{align-items:center;margin-bottom:20px}
+.head h1{font-size:25px;letter-spacing:-.035em}
+.head p{font-size:13px;color:var(--mute)}
+.top{min-height:58px;padding:11px 28px;background:var(--nav);border-bottom:1px solid #26364e}
+.agent{background:#fff;border-left:1px solid var(--line)}
+.agent>header{padding:17px 18px;border-bottom-color:var(--line)}
+.agent>footer{border-top-color:var(--line)}
+.feed{padding:16px 18px}
+.msg.user{background:var(--soft);border:1px solid #dce7f5;border-radius:var(--radius-md)}
+.tabs,.tabbar{border-bottom:1px solid var(--line)}
+.tabs button[aria-selected=true],.tabs [aria-current=page]{color:var(--blue);border-color:var(--blue)}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;background:#fff}
+table th{background:#f2f5f9;color:#52657e;font-weight:650}
+table th,table td{padding:10px 12px;border-color:#e8edf3}
+table tr:last-child td{border-bottom:0}
+.modal{border:1px solid var(--line);box-shadow:0 24px 70px rgba(16,32,54,.20)}
+.savebar{border:1px solid #cbd9eb;border-radius:var(--radius-md);background:#f6f9fd;box-shadow:var(--shadow-md)}
+.drop{border:1px dashed #b8c9df;border-radius:var(--radius-md);background:#f8faff}
+.tag{border-radius:6px}
+.rate,.badge{border-radius:999px}
+.progress,.progress-track{border-radius:999px;overflow:hidden}
+@media(max-width:900px){.work,.work.with-agent{grid-template-columns:190px minmax(0,1fr)}.work.with-agent .agent{position:fixed;right:0;top:0;z-index:30;width:min(360px,92vw);box-shadow:-12px 0 40px rgba(16,32,54,.15)}.work>main{padding:22px}}
+@media(max-width:620px){.page{padding:18px 14px 36px}.work,.work.with-agent{display:block}.side{position:relative;height:auto;max-height:none;padding:10px 12px}.work>main{padding:18px 14px}.head h1{font-size:22px}.card{padding:14px}.top{padding:10px 14px}}
