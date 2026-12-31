@@ -10,12 +10,12 @@ You need Python 3.13. The screens are already built, so Node is only needed if y
 python3.13 -m venv .venv
 . .venv/bin/activate                 # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-export OPENAI_API_KEY=...              # optional. Windows PowerShell: $env:OPENAI_API_KEY="..."
+export GEMINI_API_KEY=...              # optional. Windows PowerShell: $env:GEMINI_API_KEY="..."
 uvicorn backend.main:app --port 8000
 ```
 
 Open http://localhost:8000 and create the first account. Start a workflow, then choose **Load the example data** under Data files for the synthetic FreePso files.
 
-The agents use OpenAI by default. Without a key the app still works: the agent panel says "AI Provider Not Configured" and runs rule-based checks.
+The agents use Google Gemini by default. Without a key the app still works: the agent panel says "AI Provider Not Configured" and runs rule-based checks.
 
-`docs/Beacon_Guide.md` covers the workflow, the AI provider and its costs, deployment on Render, changing the app and known limits.
+`Beacon_Guide (2).md` covers the workflow, AI agents, deployment on Render, changing the app and known limits.
