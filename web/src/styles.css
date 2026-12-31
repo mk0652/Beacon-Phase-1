@@ -131,3 +131,36 @@ td{padding:10px 11px;border-bottom-color:#eef1ee}
 tbody tr:hover{background:#f8faf8}
 @media(max-width:1180px){.work.with-agent{grid-template-columns:210px minmax(0,1fr)}.work{grid-template-columns:210px minmax(0,1fr)}.work>main{padding:26px}}
 @media(max-width:760px){.work,.work.with-agent{display:block}.work>main{padding:18px}.page{padding:22px 18px}.hero{align-items:flex-start}.card{padding:16px}.side{padding:14px}.side .logo{padding-bottom:6px}}
+
+/* Agent workspace hierarchy */
+.agent{background:#f9fbf9}
+.agent>header{min-height:76px;align-items:center}
+.agent>header>div{min-width:0}
+.agent>header b{font-size:14px;letter-spacing:-.02em}
+.agent>header small{margin-top:3px}
+.agent>header small.ai{font-weight:600;color:#397c6d}
+.agent .feed{scrollbar-width:thin;scrollbar-color:#cbd8d0 transparent}
+.agent .feed>.muted:first-child{margin-top:10px}
+.agent .msg{padding:2px 0 15px;border-bottom:1px solid #e9eeea}
+.agent .msg>small:first-child{display:block;color:#849089;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:650;margin-bottom:8px}
+.agent .msg p{font-size:13px;line-height:1.65;color:#34443c}
+.agent .msg.user{border:1px solid #e1eae4;background:#edf3ef;padding:12px 14px}
+.agent .msg.user>small:first-child{color:#61766b}
+.agent .msg details{margin-top:12px;border:1px solid #e5ebe7;border-radius:9px;padding:9px 11px;background:#fff}
+.agent .msg details summary{font-weight:650;color:#53645e}
+.agent .msg details ul{margin:9px 0 0;padding-left:18px}
+.agent .msg details li{padding:4px 0;line-height:1.5}
+.agent .msg details code{background:#f5f7f5;border-radius:5px;padding:5px 7px;margin-top:4px}
+.agent .prop{margin:16px 0;box-shadow:0 3px 12px #19392d08}
+.agent .prop>header{gap:10px}
+.agent .prop>header>b{font-size:13px}
+.agent .item>b{font-size:13px}
+.agent .item .chg{padding:8px 10px;background:#f7f9f7;border-radius:7px}
+.agent>footer{gap:10px}
+.agent>footer>form textarea{min-height:76px;border-radius:10px;background:#fbfcfb}
+.agent>footer>form .btn{height:39px}
+.agent>footer>.btn.primary{min-height:42px;letter-spacing:.005em}
+.agent>footer>.link{font-size:11.5px;color:#687b71}
+.ai.connected:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#3b9a72;margin:0 6px 1px 0}
+.ai.unavailable:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c17c37;margin:0 6px 1px 0}
+@media(max-width:1180px){.agent{width:390px;max-width:94vw}}
