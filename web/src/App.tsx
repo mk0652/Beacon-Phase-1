@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, Bot, Check, Circle, Copy, History as HistoryIcon, LogOut, Plus, Save, Users } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BarChart3, Bot, Calculator, Check, Circle, Copy, History as HistoryIcon, LogOut, Plus, Save, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Admin from "./Admin";
 import Agent from "./Agent";
@@ -66,8 +66,12 @@ function Home() {
   const mmmWorkflows = d.workflows.filter((w: any) => !w.archived);
   return <>
     {section === null ? <section className="home-choice" aria-label="Choose a workspace">
-      <button onClick={() => setSection("insights")}>Insights</button>
-      <button onClick={() => setSection("measure")}>Measure</button>
+      <div className="home-intro"><Logo /><span className="home-kicker">MARKETING MEASUREMENT, CONNECTED</span><h1>Turn measurement into better decisions.</h1><p>Explore performance and uncover what is driving results, or build a measurement workflow to answer your next business question.</p></div>
+      <div className="home-destinations">
+        <button className="home-destination" onClick={() => setSection("insights")}><span className="destination-icon"><BarChart3 size={23} /></span><span className="destination-copy"><b>Insights</b><small>Explore results, trends and recommendations across your measurement work.</small></span><span className="destination-arrow">→</span></button>
+        <button className="home-destination" onClick={() => setSection("measure")}><span className="destination-icon"><Calculator size={23} /></span><span className="destination-copy"><b>Measure</b><small>Build and manage MMM, MTA and Test &amp; Control analyses.</small></span><span className="destination-arrow">→</span></button>
+      </div>
+      <div className="home-footnote">One workspace for marketing measurement and intelligence.</div>
     </section> : <>
     <div className="home-nav">
       <button onClick={() => { setSection(null); setMeasure(null); }}>← Back</button>
