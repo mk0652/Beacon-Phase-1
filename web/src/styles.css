@@ -195,3 +195,11 @@ tbody tr:hover{background:#f8faf8}
 .measure-unavailable{max-width:620px;margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .measure-unavailable p{color:var(--mute);margin:6px 0 0}
 @media(max-width:850px){.measure-grid{grid-template-columns:1fr}.measure-card{min-height:190px}.measure-actions{grid-template-columns:1fr}}
+
+
+/* Minimal first screen: the two primary Beacon destinations only */
+.home-choice{min-height:calc(100vh - 150px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:center;max-width:900px;margin:0 auto;padding:24px}
+.home-choice button{min-height:210px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-size:clamp(24px,3vw,34px);font-weight:650;letter-spacing:-.04em;box-shadow:0 3px 14px #19392d08;transition:transform .18s,border-color .18s,box-shadow .18s}
+.home-choice button:hover{transform:translateY(-3px);border-color:#9dbdb0;box-shadow:0 12px 30px #19392d12}
+.home-nav button[aria-current=page]{background:#e4eee8;color:#19483f}
+@media(max-width:620px){.home-choice{min-height:calc(100vh - 120px);grid-template-columns:1fr;gap:12px;padding:8px}.home-choice button{min-height:145px}}
