@@ -203,3 +203,22 @@ tbody tr:hover{background:#f8faf8}
 .home-choice button:hover{transform:translateY(-3px);border-color:#9dbdb0;box-shadow:0 12px 30px #19392d12}
 .home-nav button[aria-current=page]{background:#e4eee8;color:#19483f}
 @media(max-width:620px){.home-choice{min-height:calc(100vh - 120px);grid-template-columns:1fr;gap:12px;padding:8px}.home-choice button{min-height:145px}}
+
+
+/* Branded Beacon entry screen */
+.home-choice{min-height:calc(100vh - 150px);max-width:980px;display:flex;flex-direction:column;justify-content:center;gap:0;padding:44px 28px;margin:0 auto}
+.home-intro{max-width:690px;margin:0 auto 38px;text-align:center}
+.home-intro .logo{display:inline-flex;margin-bottom:25px;font-size:25px;color:#183c34}
+.home-kicker{display:block;color:#648174;font-size:10px;letter-spacing:.16em;font-weight:750;margin-bottom:13px}
+.home-intro h1{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.055em;margin:0 auto 13px;max-width:650px}
+.home-intro p{font-size:15px;color:var(--mute);max-width:570px;margin:0 auto;line-height:1.7}
+.home-destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}
+.home-destination{display:flex;align-items:center;gap:16px;min-height:142px;text-align:left;padding:23px 22px;background:#fff;border:1px solid #dfe7e2;border-radius:15px;color:var(--ink);box-shadow:0 4px 16px #19392d08;transition:transform .18s,border-color .18s,box-shadow .18s}
+.home-destination:hover{transform:translateY(-3px);border-color:#8eb5a4;box-shadow:0 12px 28px #19392d12}
+.destination-icon{width:48px;height:48px;flex:0 0 48px;border-radius:13px;display:grid;place-items:center;background:#eaf2ed;color:#245c55}
+.destination-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+.destination-copy b{font-size:20px;letter-spacing:-.025em}
+.destination-copy small{font-size:12px;line-height:1.55;color:var(--mute);font-weight:450}
+.destination-arrow{margin-left:auto;padding-left:4px;color:#628477;font-size:22px}
+.home-footnote{text-align:center;color:#8a9690;font-size:11px;margin-top:27px;letter-spacing:.015em}
+@media(max-width:680px){.home-choice{min-height:calc(100vh - 120px);padding:28px 8px}.home-intro{margin-bottom:27px}.home-intro .logo{margin-bottom:20px}.home-destinations{grid-template-columns:1fr;gap:11px}.home-destination{min-height:112px;padding:18px}.home-footnote{margin-top:20px}}
