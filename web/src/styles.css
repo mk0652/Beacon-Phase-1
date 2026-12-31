@@ -539,3 +539,11 @@ input:focus,select:focus,textarea:focus{border-color:#6d98d0;box-shadow:0 0 0 3p
 .launch-float{display:none}
 @media(max-width:980px){.home-choice.home-launch{grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 18px 40px}.launch-copy{max-width:720px}.launch-visual{width:100%;max-width:720px;min-height:0;margin:0 auto;padding:26px}.launch-panel{max-width:620px}}
 @media(max-width:620px){.home-choice.home-launch{padding:18px 2px 30px}.launch-brand{margin-bottom:26px}.launch-visual{padding:12px;border-radius:17px}.launch-panel{padding:16px 14px 13px}.launch-chart-bars{height:92px}.launch-panel-title{padding:17px 2px 13px}.launch-modules>div{padding:8px}.launch-panel-foot{font-size:6.5px}}
+
+/* Focus the landing page on the two real product destinations */
+.home-launch{display:block;max-width:980px;min-height:calc(100vh - 100px);padding:clamp(38px,7vh,76px) 24px 56px;margin:0 auto}
+.launch-copy{max-width:760px;margin:0 auto}
+.launch-brand{margin-bottom:clamp(44px,8vh,76px)}
+.launch-copy h1{max-width:760px}
+.launch-description{max-width:620px}
+.home-launch .home-destinations{max-width:660px}
