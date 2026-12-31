@@ -15,13 +15,13 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm.exc import StaleDataError
 
-from . import auth, benchmarks, export, jobs, results, settings
+from . import auth, benchmarks, export, jobs, results, settings, connectors
 from . import workflow as W
 from .agents import core, definitions, rules
 from .agents.providers import factory
 from .agents.tools import Tools, check_item, fit_from_request, save_run
 from .data import ingest
-from .db import Benchmark, Brand, Build, File, Job, Log, Member, Message, Proposal, Run, Session, User, Version, Workflow, init
+from .db import Benchmark, Brand, Build, DataConnection, File, Job, Log, Member, Message, Proposal, Run, Session, User, Version, Workflow, init
 from .engine import features as F
 from .engine import model as M
 from .engine import outputs as O
@@ -37,6 +37,7 @@ async def life(_):
 
 app = FastAPI(title="Beacon", lifespan=life, docs_url=None if settings.PRODUCTION else "/api/docs", redoc_url=None, openapi_url=None if settings.PRODUCTION else "/api/openapi.json")
 app.add_middleware(GZipMiddleware, minimum_size=2000)
+app.include_router(connectors.router)
 API = "/api"
 Wf, Usr, Db = Depends(auth.workflow), Depends(auth.user), Depends(auth.db)
 
