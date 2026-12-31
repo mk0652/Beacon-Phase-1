@@ -1,4 +1,4 @@
-import { ChevronRight, FileSpreadsheet, Trash2, Upload } from "lucide-react";
+import { ChevronRight, FileSpreadsheet, Trash2, Upload, Cloud, Database, Layers, Plug, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, big, clone, month, nice, num, same } from "../api";
 import { Btn, Card, Chips, Empty, Field, Note, Select, Text, Toggle, useAct, useLoad, useToast } from "../ui";
@@ -11,13 +11,45 @@ export default function Data({ wf, meta, reload, setDirty, ask }: any) {
   const group = (t: string, ks: string[]) => { const l = wf.files.filter((f: any) => ks.includes(f.config.kind)); return l.length ? <div key={t}><h4 className="group">{t}</h4>{l.map((f: any) => <FileRow key={f.id} {...{ f, wf, meta, reload, setDirty, ask }} open={open === f.id} toggle={() => setOpen(open === f.id ? "" : f.id)} />)}</div> : null; };
   const lev = (f: any) => Object.values(f.config.columns).some((c: any) => c.role === "hcp_id");
   const comb = wf.files.filter((f: any) => f.config.kind === "combined");
-  return <><Card>
+  return <><ConnectorPanel wf={wf} reload={reload} /><Card>
     <label className={`drop ${over ? "over" : ""}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}><Upload size={20} /><b>{busy === "up" ? "Reading files" : "Drop files here or choose them"}</b><small>CSV, TSV or Excel · Up to 100 MB per upload. One row per prescriber or market and date. IDs keep their leading zeros.</small><input type="file" multiple hidden accept=".csv,.tsv,.txt,.xlsx,.xlsm" onChange={(e) => { add(e.target.files); e.target.value = ""; }} /></label>
     {uploadStatus.length > 0 && <Card title="File processing status" sub="Track each file from upload through profiling and automatic column tagging."><div className="upload-status">{uploadStatus.map((x, i) => <div className="upload-status-row" key={i}><div className="upload-status-main"><FileSpreadsheet size={16}/><b>{x.name}</b><span className={`upload-state ${x.state}`}>{x.state === "ready" ? "Ready" : x.state === "failed" ? "Failed" : x.state === "processing" ? "Processing" : "Queued"}</span></div><small>{x.detail}</small></div>)}</div></Card>}
     {wf.files.length === 0 && home?.demo && <p className="center">No files to hand? <button className="link" disabled={!!busy} onClick={() => act("demo", async () => { await api(`/workflows/${wf.id}/demo`, { method: "POST" }); await reload(); })}>{busy === "demo" ? "Loading" : "Load the example data"}</button>, made-up data with five HCP and five market files.</p>}</Card>
     {wf.files.length > 0 && <Card title={`${used.length} files in use`} sub="Open a file to change what it is, what each column means, and how it is cleaned.">
       {comb.length > 0 && <div><h4 className="group">Sales and channel together</h4>{comb.map((f: any) => <FileRow key={f.id} {...{ f, wf, meta, reload, setDirty, ask }} open={open === f.id} toggle={() => setOpen(open === f.id ? "" : f.id)} tag={lev(f) ? "HCP" : "Market"} />)}</div>}
       {group("Sales", ["sales"])}{group("HCP channels", ["hcp_activity", "event_details"])}{group("Market channels", ["dma_activity"])}{group("Reference and spend", ["hcp_master", "dma_master", "geo_map", "spend", "events"])}{group("Not used", ["ignore"])}</Card>}</>;
+}
+
+
+function ConnectorPanel({ wf, reload }: any) {
+  const [provider,setProvider]=useState("s3"), [name,setName]=useState(""), [config,setConfig]=useState<any>({});
+  const [connections,setConnections]=useState<any[]>([]), [selected,setSelected]=useState(""), [path,setPath]=useState(""), [browse,setBrowse]=useState<any>(null), [query,setQuery]=useState(""), [busy,setBusy]=useState(false), [message,setMessage]=useState("");
+  const load=async()=>{try{setConnections(await api(`/workflows/${wf.id}/connectors`));}catch(e:any){setMessage(e.message);}};
+  useEffect(()=>{load();},[wf.id]);
+  const set=(k:string,v:string)=>setConfig((x:any)=>({...x,[k]:v}));
+  const fields=provider==="s3"?[["region","AWS region","us-east-1"],["access_key_id","Access key ID",""],["secret_access_key","Secret access key",""],["session_token","Session token (optional)",""]]:provider==="snowflake"?[["account","Account identifier",""],["user","Username",""],["password","Password",""],["warehouse","Warehouse",""],["database","Database",""],["schema","Schema",""],["role","Role (optional)",""]]:[["server_hostname","Workspace hostname",""],["http_path","SQL warehouse HTTP path",""],["access_token","Personal access token",""]];
+  const save=async()=>{setBusy(true);setMessage("");try{const r=await api(`/workflows/${wf.id}/connectors`,{method:"POST",body:{provider,name:name||({s3:"AWS S3",snowflake:"Snowflake",databricks:"Databricks"} as any)[provider],config}});setSelected(r.id);setMessage("Connection tested and saved.");await load();}catch(e:any){setMessage(e.message||"Connection failed.");}finally{setBusy(false);}};
+  const browseNow=async(id=selected,p=path)=>{setBusy(true);setMessage("");try{const r=await api(`/workflows/${wf.id}/connectors/${id}/browse?path=${encodeURIComponent(p)}`);setBrowse(r);}catch(e:any){setMessage(e.message);}finally{setBusy(false);}};
+  const importItem=async(item:any)=>{setBusy(true);setMessage("");try{const payload=provider==="s3"?{bucket:browse.bucket||item.name.split("/")[0],key:item.name,name:item.name.split("/").pop()}:{query,name:"external_data.csv"};const r=await api(`/workflows/${wf.id}/connectors/${selected}/import`,{method:"POST",body:payload});setMessage(`Imported ${r.added?.length||0} file(s) into this workflow.`);await reload();}catch(e:any){setMessage(e.message);}finally{setBusy(false);}};
+  return <Card title="Connect a data source" sub="Securely connect cloud storage or a data warehouse, then import selected data into this workflow." right={<Plug size={18}/>}>
+    <div className="connector-grid">
+      <div className="connector-form">
+        <Field label="Data source"><Select value={provider} onChange={(v)=>{setProvider(v);setConfig({});setBrowse(null);}} options={[["s3","AWS S3"],["snowflake","Snowflake"],["databricks","Databricks"]]}/></Field>
+        <Field label="Connection name"><Text value={name} onChange={setName} placeholder="e.g. Commercial data lake"/></Field>
+        {fields.map(([k,l,h])=><Field key={k} label={l}><Text value={config[k]||""} onChange={(v:string)=>set(k,v)} placeholder={h} type={/password|secret|token/i.test(k)?"password":"text"}/></Field>)}
+        <Btn kind="primary" busy={busy} onClick={save}>Test and save connection</Btn>
+      </div>
+      <div className="connector-browser">
+        <b>Saved connections</b>
+        {connections.length?connections.map(x=><div className="connector-saved" key={x.id}><span><b>{x.name}</b><small>{x.provider==="s3"?"AWS S3":x.provider==="snowflake"?"Snowflake":"Databricks"}</small></span><Btn kind={selected===x.id?"primary":""} onClick={()=>{setSelected(x.id);setBrowse(null);setPath("");}}>Select</Btn><Btn onClick={()=>api(`/workflows/${wf.id}/connectors/${x.id}`,{method:"DELETE"}).then(load)}>Remove</Btn></div>):<p className="muted">No connections saved for this workflow.</p>}
+        {selected && <><div className="row between"><b>Browse source</b><Btn icon={<RefreshCw size={14}/>} onClick={()=>browseNow()}>Refresh</Btn></div>
+          {provider==="s3"? <><Text value={path} onChange={setPath} placeholder="Bucket name or bucket/prefix"/><Btn onClick={()=>browseNow(selected,path)}>Browse bucket</Btn></>:<><Text area value={query} onChange={setQuery} placeholder="SELECT ... FROM ... LIMIT 1000"/><Btn onClick={()=>browseNow()}>Browse schemas / catalogs</Btn><Btn kind="primary" busy={busy} onClick={()=>importItem(null)}>Run SELECT and import results</Btn></>}
+          {browse?.items?.map((item:any)=><div className="connector-item" key={item.name}><span>{item.type==="folder"||item.type==="bucket"?"▸":"▤"} {item.name}</span>{item.type==="file"?<Btn kind="primary" onClick={()=>importItem(item)}>Import</Btn>:<Btn onClick={()=>{setPath(item.name);browseNow(selected,item.name);}}>Open</Btn>}</div>)}
+        </>}
+      </div>
+    </div>
+    {message&&<Note kind={/fail|error|could not/i.test(message)?"bad":"info"}>{message}</Note>}
+  </Card>;
 }
 
 function FileRow({ f, wf, meta, reload, open, toggle, setDirty, tag, ask }: any) {
