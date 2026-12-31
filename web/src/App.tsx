@@ -13,7 +13,7 @@ import Review from "./stages/Review";
 import Setup from "./stages/Setup";
 import { Btn, Empty, Field, Loading, Modal, Note, Progress, Text, Toast, useAct, useAsk, useLoad } from "./ui";
 
-const Logo = () => <span className="logo"><i /><i /><i />Beacon</span>;
+const Logo = () => <span className="logo"><span className="beacon-mark" aria-hidden="true"><i/><i/><i/><em/></span><span className="beacon-word">Beacon</span></span>;
 
 export default function App() {
   const [me, setMe] = useState<any>(undefined);
@@ -65,13 +65,30 @@ function Home() {
   const reviewCount = d.workflows.filter((w: any) => !w.archived && w.stale.length > 0).length;
   const mmmWorkflows = d.workflows.filter((w: any) => !w.archived);
   return <>
-    {section === null ? <section className="home-choice" aria-label="Choose a workspace">
-      <div className="home-intro"><Logo /><span className="home-kicker">MARKETING MEASUREMENT, CONNECTED</span><h1>Turn measurement into better decisions.</h1><p>Explore performance and uncover what is driving results, or build a measurement workflow to answer your next business question.</p></div>
-      <div className="home-destinations">
-        <button className="home-destination" onClick={() => setSection("insights")}><span className="destination-icon"><BarChart3 size={23} /></span><span className="destination-copy"><b>Insights</b><small>Explore results, trends and recommendations across your measurement work.</small></span><span className="destination-arrow">→</span></button>
-        <button className="home-destination" onClick={() => setSection("measure")}><span className="destination-icon"><Calculator size={23} /></span><span className="destination-copy"><b>Measure</b><small>Build and manage MMM, MTA and Test &amp; Control analyses.</small></span><span className="destination-arrow">→</span></button>
+    {section === null ? <section className="home-choice home-launch" aria-label="Choose a workspace">
+      <div className="launch-copy">
+        <div className="launch-brand"><Logo /><span className="launch-brand-line"/></div>
+        <span className="home-kicker">MARKETING MEASUREMENT, CONNECTED</span>
+        <h1>Make every marketing decision <span>more measurable.</span></h1>
+        <p className="launch-description">One connected workspace to understand performance, build rigorous measurement, and turn evidence into action.</p>
+        <div className="home-destinations">
+          <button className="home-destination launch-insights" onClick={() => setSection("insights")}><span className="destination-icon"><BarChart3 size={22}/></span><span className="destination-copy"><b>Insights</b><small>Explore results, performance trends and recommendations across your measurement portfolio.</small></span><span className="destination-arrow">↗</span></button>
+          <button className="home-destination launch-measure" onClick={() => setSection("measure")}><span className="destination-icon"><Calculator size={22}/></span><span className="destination-copy"><b>Measure</b><small>Create and manage MMM workflows, with MTA and Test &amp; Control pathways planned.</small></span><span className="destination-arrow">↗</span></button>
+        </div>
+        <div className="home-footnote"><span/> Built for better marketing decisions</div>
       </div>
-      <div className="home-footnote">One workspace for marketing measurement and intelligence.</div>
+      <div className="launch-visual" aria-label="Beacon marketing measurement workspace preview">
+        <div className="launch-glow"/>
+        <div className="launch-panel">
+          <div className="launch-panel-head"><Logo/><span className="launch-preview-tag">MEASUREMENT WORKSPACE</span></div>
+          <div className="launch-panel-title"><small>YOUR MARKETING, IN FOCUS</small><b>From data to decisions.</b><span>Measure impact. Find opportunity. Move forward.</span></div>
+          <div className="launch-chart"><div className="launch-chart-label"><span>CHANNEL PERFORMANCE</span><b>Illustrative view</b></div><div className="launch-chart-bars"><i/><i/><i/><i/><i/><i/><i/></div><div className="launch-chart-axis"><span>PAID MEDIA</span><span>OWNED</span><span>FIELD</span><span>OTHER</span></div></div>
+          <div className="launch-modules"><div><span className="module-symbol"><BarChart3 size={16}/></span><b>Insights</b><small>Performance intelligence</small></div><div><span className="module-symbol"><Calculator size={16}/></span><b>Measure</b><small>MMM workflows</small></div></div>
+          <div className="launch-panel-foot"><span className="launch-pulse"/> BEACON / MARKETING INTELLIGENCE <span>01</span></div>
+        </div>
+        <div className="launch-float launch-float-top"><span className="float-dot"/> END-TO-END MEASUREMENT</div>
+        <div className="launch-float launch-float-bottom"><b>One workspace.</b><span>Multiple ways to move forward.</span></div>
+      </div>
     </section> : <>
     <div className="home-nav">
       <button onClick={() => { setSection(null); setMeasure(null); }}>← Back</button>
