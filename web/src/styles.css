@@ -626,3 +626,46 @@ table tr:last-child td{border-bottom:0}
 .progress,.progress-track{border-radius:999px;overflow:hidden}
 @media(max-width:900px){.work,.work.with-agent{grid-template-columns:190px minmax(0,1fr)}.work.with-agent .agent{position:fixed;right:0;top:0;z-index:30;width:min(360px,92vw);box-shadow:-12px 0 40px rgba(16,32,54,.15)}.work>main{padding:22px}}
 @media(max-width:620px){.page{padding:18px 14px 36px}.work,.work.with-agent{display:block}.side{position:relative;height:auto;max-height:none;padding:10px 12px}.work>main{padding:18px 14px}.head h1{font-size:22px}.card{padding:14px}.top{padding:10px 14px}}
+
+/* Workflow stage system: shared hierarchy and surfaces across Setup–Deep Dive */
+.workflow-main{min-width:0;background:var(--bg)}
+.workflow-head{align-items:center;gap:20px;padding:2px 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.workflow-head>div:first-child{min-width:220px}
+.stage-kicker{display:block;margin:0 0 7px;color:#71839a;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.workflow-head h1{font-size:26px;line-height:1.15;margin:0}
+.workflow-head p{margin:6px 0 0;max-width:70ch;font-size:13px;line-height:1.55;color:var(--mute)}
+.workflow-head>.row{justify-content:flex-end;gap:8px}
+.workflow-main>.card{margin:0 0 14px}
+.workflow-main .card>header h3{font-size:14px;font-weight:700}
+.workflow-main .card>header p{font-size:12px;line-height:1.5}
+.workflow-main .grid2,.workflow-main .grid3,.workflow-main .grid4{gap:14px;margin:14px 0}
+.workflow-main .tabs{margin:14px 0 18px}
+.workflow-main .tabs button{padding:10px 14px}
+.workflow-main .note{border:1px solid transparent;border-radius:var(--radius-md);padding:11px 13px}
+.workflow-main .note.warn{border-color:#f0dfb4}
+.workflow-main .note.bad{border-color:#f0caca}
+.workflow-main .note.good{border-color:#cce5d5}
+.workflow-main .empty{border:1px dashed #d7e0eb;border-radius:var(--radius-lg);background:#fff;padding:34px 22px}
+.workflow-main .drop{border-radius:var(--radius-lg);background:#fbfcfe}
+.workflow-main .scroll{border:1px solid var(--line);border-radius:var(--radius-md);background:#fff}
+.workflow-main table{border:0;border-radius:0}
+.workflow-main .heat{border:0;background:transparent}
+.workflow-main .wf,.workflow-main .card{box-shadow:var(--shadow-sm)}
+.workflow-main .approved{padding:8px 11px;border:1px solid #cfe2d8;border-radius:var(--radius-sm);background:#f2f8f4;width:max-content;max-width:100%}
+.workflow-main .progress{border:1px solid #cbd9eb;border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.workflow-main .savebar{z-index:5}
+.side .wfname{margin:5px 0 12px;padding:12px 10px;border-top:1px solid #2a3a53;border-bottom:1px solid #2a3a53}
+.side .wfname b{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:#f1f5fb}
+.side ol{display:grid;gap:3px}
+.side ol button{min-height:48px}
+.side ol button>span:last-child{font-size:12px;font-weight:600;line-height:1.25}
+.side ol button>span:last-child small{margin-top:3px;font-size:10px;font-weight:450}
+.side .dot{width:25px;height:25px;font-size:11px}
+.side .dot.approved{background:#8db8df;border-color:#8db8df;color:#142b47}
+.side .dot.stale{background:#f0c879;border-color:#f0c879;color:#553c0d}
+.side .dot.draft{border-color:#86a9d4;color:#b9d4f1}
+.agent{box-shadow:-8px 0 28px rgba(22,39,63,.035)}
+.agent>header strong{font-size:13px}
+.agent>footer{background:#fbfcfe}
+@media(max-width:900px){.workflow-head{align-items:flex-start}.workflow-head>.row{width:100%;justify-content:flex-start}}
+@media(max-width:620px){.workflow-head{padding-bottom:14px}.workflow-head h1{font-size:22px}.workflow-head>.row{gap:6px}.workflow-head>.row .btn{font-size:11px;padding:7px 9px}.stage-kicker{font-size:8px}}
