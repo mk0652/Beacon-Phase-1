@@ -54,7 +54,7 @@ function Password({ close }: any) {
 function Home() {
   const [d, err, again] = useLoad(() => api("/home"), []);
   const [section, setSection] = useState<"insights" | "measure">("insights");
-  const [measure, setMeasure] = useState<"mmm" | "mta" | "test-control" | null>(null);
+  const [measure, setMeasure] = useState<"mmm" | "mta" | "test-control" | "existing" | null>(null);
   const [open, setOpen] = useState<any>(null); const [old, setOld] = useState(false);
   const { act } = useAct();
   if (err) return <Note kind="bad">{err}</Note>;
@@ -92,7 +92,7 @@ function Home() {
         </> : measure === "existing" ? <>
           <p>Select an existing MMM workflow to continue.</p>
           {mmmWorkflows.length === 0 ? <Empty title="No existing workflows">Create a new workflow to get started.</Empty> : <div className="cards">{mmmWorkflows.map((w: any) => <article key={w.id} className="card wf"><a href={`#/w/${w.id}/${w.current}`}><small>{d.brands.find((b: any) => b.id === w.brand_id)?.name}</small><h3>{w.name}</h3><p>{w.approved} of {w.stages} stages approved</p><small>Updated {when(w.updated_at)}</small></a></article>)}</div>}
-        </> : <Note kind="info">This measurement workflow is not available yet. MMM is currently available; MTA and Test &amp; Control will appear here when their workflows are implemented.</Note>}
+        </> : <div className="measure-unavailable"><b>Not available yet</b><p>This workflow has not been implemented. MMM is currently available; MTA and Test &amp; Control will appear here when their workflows are ready.</p></div>}
       </div>}
     </section>}
     {open && <NewWorkflow d={d} start={open} close={() => setOpen(null)} />}
