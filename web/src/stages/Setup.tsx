@@ -7,7 +7,6 @@ export default function Setup({ wf, save, setDirty }: any) {
   const { d, edit, dirty, reset } = useDraft(wf.config.setup, setDirty);
   const model = Object.values(wf.config.features.stages).flatMap((s: any) => s.channels.map((c: any) => c.name)) as string[];
   const chans = [...new Set([...(model.length ? model : wf.files.map((f: any) => f.config.channel).filter(Boolean)), ...d.profile.map((p: any) => p.channel).filter(Boolean)])] as string[];
-  const dims = [...new Set(Object.values(wf.build?.meta || {}).flatMap((m: any) => m.attributes))].filter((a: any) => !["dma", "population", "hcp_count", "modelled_hcps"].includes(a)) as string[];
   const t = (k: string, label: string, o: any = {}) => <Field label={<>{label}{o.need && <em> Required</em>}</>} hint={o.hint} wide={o.area}><Text value={d[k]} area={o.area} placeholder={o.ph} onChange={(v: string) => edit((x) => { x[k] = v; })} /></Field>;
   return <>
     <Card title="Brief"><div className="grid3">{t("brand_name", "Brand", { need: true })}{t("market", "Market", { need: true, ph: "United States" })}{t("therapy_area", "Therapy area")}{t("indication", "Indication")}{t("audience", "Audience", { ph: "Specialists, primary care, patients" })}</div>
