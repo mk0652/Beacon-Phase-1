@@ -54,7 +54,7 @@ function Password({ close }: any) {
 function Home() {
   const [d, err, again] = useLoad(() => api("/home"), []);
   const readHomeRoute = () => {
-    const parts = location.hash.replace(/^#\\/?/, "").split("/");
+    const parts = location.hash.slice(2).split("/");
     const section = parts[0] === "measure" || parts[0] === "insights" ? parts[0] as "measure" | "insights" : null;
     const measure = section === "measure" && ["mmm", "mta", "test-control", "existing"].includes(parts[1]) ? parts[1] as "mmm" | "mta" | "test-control" | "existing" : null;
     return { section, measure };
