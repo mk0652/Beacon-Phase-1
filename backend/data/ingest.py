@@ -340,8 +340,18 @@ def profile(df: pd.DataFrame, cfg: dict) -> dict:
                 issues.append({"level": "info", "text": f"{int((t != t.str.upper()).sum()):,} values of {c} differ only in upper or lower case. Case is ignored when joining."})
         cols.append(info)
     dup = int(df.duplicated().sum())
-    if dup:
-        issues.append({"level": "warn", "text": f"{dup:,} exact duplicate rows" + (", marked to drop when the dataset is built." if cfg.get("dedupe") else ", currently kept.")})
+    if dup and cfg.get("dedupe") == "__row__" and cfg.get("dedupe_approved", False):
+        # The user explicitly approved dropping exact full-row duplicates.
+        # Do not leave a stale warning after the approved cleaning action.
+        pass
+    elif dup:
+        if cfg.get("dedupe") == "__row__":
+            detail = ", waiting for your approval to drop."
+        elif cfg.get("dedupe"):
+            detail = f", waiting for your approval to keep one row per {cfg['dedupe']}."
+        else:
+            detail = ", currently kept."
+        issues.append({"level": "warn", "text": f"{dup:,} exact duplicate rows{detail}"})
     for f in cfg.get("filters", []):
         k = int((~df[f["column"]].isin(f["keep"])).sum())
         if k:
