@@ -178,3 +178,12 @@ class Benchmark(Row, Base):
 
 def init():
     Base.metadata.create_all(engine)
+
+
+class DataConnection(Row, Base):
+    __tablename__ = "data_connections"
+    workflow_id: Mapped[str] = WF()
+    provider: Mapped[str] = mapped_column(String(30))
+    name: Mapped[str] = mapped_column(String(160))
+    config_ciphertext: Mapped[bytes] = mapped_column(LargeBinary)
+    created_by: Mapped[str] = mapped_column(String(120), default="")
