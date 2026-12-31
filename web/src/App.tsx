@@ -53,6 +53,8 @@ function Password({ close }: any) {
 
 function Home() {
   const [d, err, again] = useLoad(() => api("/home"), []);
+  const [section, setSection] = useState<"insights" | "measure">("insights");
+  const [measure, setMeasure] = useState<"mmm" | "mta" | "test-control" | null>(null);
   const [open, setOpen] = useState<any>(null); const [old, setOld] = useState(false);
   const { act } = useAct();
   if (err) return <Note kind="bad">{err}</Note>;
@@ -61,11 +63,40 @@ function Home() {
   const activeCount = d.workflows.filter((w: any) => !w.archived && w.approved < w.stages).length;
   const completeCount = d.workflows.filter((w: any) => !w.archived && w.approved === w.stages).length;
   const reviewCount = d.workflows.filter((w: any) => !w.archived && w.stale.length > 0).length;
-  return <><div className="hero"><div><h1>Insights</h1><p>Your marketing mix modelling workspace. Review model progress and continue an existing analysis or start a new run.</p></div><Btn kind="primary" icon={<Plus size={16} />} onClick={() => setOpen({})}>Run model</Btn></div>
-    <section className="insight-strip" aria-label="Workflow overview"><div><small>Active workflows</small><b>{activeCount}</b></div><div><small>Completed workflows</small><b>{completeCount}</b></div><div><small>Need review</small><b>{reviewCount}</b></div></section>
-    <div className="row between"><h2>{old ? "Archived" : "Your workflows"}</h2><button className="link" onClick={() => setOld(!old)}>{old ? "Show current" : "Show archived"}</button></div>
-    {list.length === 0 ? <Empty title={old ? "Nothing archived" : "No workflows yet"}>{!old && "Create one to begin. You can load the example data inside it."}</Empty> : <div className="cards">{list.map((w: any) => <article key={w.id} className="card wf"><a href={`#/w/${w.id}/${w.current}`}><small>{d.brands.find((b: any) => b.id === w.brand_id)?.name}</small><h3>{w.name}</h3><div className="meter"><i style={{ width: `${(w.approved / w.stages) * 100}%` }} /></div><p>{w.approved} of {w.stages} stages approved{w.stale.length > 0 && <span className="stale"> · {w.stale.length} to re-check</span>}</p><small>Updated {when(w.updated_at)}</small></a><footer><Btn kind="small ghost" icon={<Copy size={13} />} onClick={() => setOpen({ copy_of: w.id, name: `${w.name} (copy)`, brand_id: w.brand_id })}>Copy</Btn><Btn kind="small ghost" onClick={() => act("a", async () => { await api(`/workflows/${w.id}`, { method: "PUT", body: { archived: !w.archived } }); again(); })}>{w.archived ? "Bring back" : "Archive"}</Btn></footer></article>)}</div>}
-    {open && <NewWorkflow d={d} start={open} close={() => setOpen(null)} />}</>;
+  const mmmWorkflows = d.workflows.filter((w: any) => !w.archived);
+  return <>
+    <div className="home-nav" role="tablist" aria-label="Beacon sections">
+      <button role="tab" aria-selected={section === "insights"} onClick={() => { setSection("insights"); setMeasure(null); }}>Insights</button>
+      <button role="tab" aria-selected={section === "measure"} onClick={() => { setSection("measure"); setMeasure(null); }}>Measure</button>
+    </div>
+    {section === "insights" ? <>
+      <div className="hero"><div><h1>Insights</h1><p>Your marketing mix modelling workspace. Review model progress and continue an existing analysis or start a new run.</p></div><Btn kind="primary" icon={<Plus size={16} />} onClick={() => { setSection("measure"); setMeasure("mmm"); }}>Run model</Btn></div>
+      <section className="insight-strip" aria-label="Workflow overview"><div><small>Active workflows</small><b>{activeCount}</b></div><div><small>Completed workflows</small><b>{completeCount}</b></div><div><small>Need review</small><b>{reviewCount}</b></div></section>
+      <div className="row between"><h2>{old ? "Archived" : "Your workflows"}</h2><button className="link" onClick={() => setOld(!old)}>{old ? "Show current" : "Show archived"}</button></div>
+      {list.length === 0 ? <Empty title={old ? "Nothing archived" : "No workflows yet"}>{!old && "Create one to begin. You can load the example data inside it."}</Empty> : <div className="cards">{list.map((w: any) => <article key={w.id} className="card wf"><a href={`#/w/${w.id}/${w.current}`}><small>{d.brands.find((b: any) => b.id === w.brand_id)?.name}</small><h3>{w.name}</h3><div className="meter"><i style={{ width: `${(w.approved / w.stages) * 100}%` }} /></div><p>{w.approved} of {w.stages} stages approved{w.stale.length > 0 && <span className="stale"> · {w.stale.length} to re-check</span>}</p><small>Updated {when(w.updated_at)}</small></a><footer><Btn kind="small ghost" icon={<Copy size={13} />} onClick={() => setOpen({ copy_of: w.id, name: `${w.name} (copy)`, brand_id: w.brand_id })}>Copy</Btn><Btn kind="small ghost" onClick={() => act("a", async () => { await api(`/workflows/${w.id}`, { method: "PUT", body: { archived: !w.archived } }); again(); })}>{w.archived ? "Bring back" : "Archive"}</Btn></footer></article>)}</div>}
+    </> : <section className="measure-page">
+      <div className="hero"><div><h1>Measure</h1><p>Choose a measurement approach to start a new analysis or continue existing work.</p></div></div>
+      {!measure ? <div className="measure-grid">
+        <button className="measure-card" onClick={() => setMeasure("mmm")}><span className="measure-index">01</span><h2>Marketing Mix Modelling</h2><p>Measure channel contribution, incremental impact, ROI and budget allocation.</p><b>Open MMM <span>→</span></b></button>
+        <button className="measure-card" onClick={() => setMeasure("mta")}><span className="measure-index">02</span><h2>Multi-Touch Attribution</h2><p>Understand how touchpoints contribute across the customer journey.</p><b>Open MTA <span>→</span></b></button>
+        <button className="measure-card" onClick={() => setMeasure("test-control")}><span className="measure-index">03</span><h2>Test &amp; Control</h2><p>Evaluate campaign or channel impact using test and control groups.</p><b>Open Test &amp; Control <span>→</span></b></button>
+      </div> : <div className="measure-detail">
+        <button className="link" onClick={() => setMeasure(null)}>← All measurement approaches</button>
+        <h2>{measure === "mmm" ? "Marketing Mix Modelling" : measure === "mta" ? "Multi-Touch Attribution" : "Test & Control"}</h2>
+        {measure === "mmm" ? <>
+          <p>Start a new MMM workflow or open an existing one.</p>
+          <div className="measure-actions">
+            <button className="measure-action" onClick={() => setOpen({})}><span className="measure-index">01</span><h3>New workflow</h3><p>Create a new brand workspace and configure a fresh MMM analysis.</p><b>Set up new workflow →</b></button>
+            <button className="measure-action" onClick={() => setMeasure("existing")}><span className="measure-index">02</span><h3>Existing workflow</h3><p>Continue an analysis, review its progress or revisit model outputs.</p><b>Browse existing workflows →</b></button>
+          </div>
+        </> : measure === "existing" ? <>
+          <p>Select an existing MMM workflow to continue.</p>
+          {mmmWorkflows.length === 0 ? <Empty title="No existing workflows">Create a new workflow to get started.</Empty> : <div className="cards">{mmmWorkflows.map((w: any) => <article key={w.id} className="card wf"><a href={`#/w/${w.id}/${w.current}`}><small>{d.brands.find((b: any) => b.id === w.brand_id)?.name}</small><h3>{w.name}</h3><p>{w.approved} of {w.stages} stages approved</p><small>Updated {when(w.updated_at)}</small></a></article>)}</div>}
+        </> : <Note kind="info">This measurement workflow is not available yet. MMM is currently available; MTA and Test &amp; Control will appear here when their workflows are implemented.</Note>}
+      </div>}
+    </section>}
+    {open && <NewWorkflow d={d} start={open} close={() => setOpen(null)} />}
+  </>;
 }
 function NewWorkflow({ d, start, close }: any) {
   const [f, set] = useState<any>({ name: "", brand_id: d.brands[0]?.id, ...start }); const { act, busy } = useAct();
