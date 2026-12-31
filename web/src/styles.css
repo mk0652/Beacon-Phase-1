@@ -669,3 +669,46 @@ table tr:last-child td{border-bottom:0}
 .agent>footer{background:#fbfcfe}
 @media(max-width:900px){.workflow-head{align-items:flex-start}.workflow-head>.row{width:100%;justify-content:flex-start}}
 @media(max-width:620px){.workflow-head{padding-bottom:14px}.workflow-head h1{font-size:22px}.workflow-head>.row{gap:6px}.workflow-head>.row .btn{font-size:11px;padding:7px 9px}.stage-kicker{font-size:8px}}
+
+
+/* Data stage: keep expanded file details inside the workspace column */
+.workflow-main .file,
+.workflow-main .filebody,
+.workflow-main .filebody > *{min-width:0;max-width:100%}
+.workflow-main .filebody{width:100%;overflow:hidden;padding:16px;display:grid;gap:14px}
+.workflow-main .filebody>.grid4{margin:0;align-items:end}
+.workflow-main .filebody>.note{margin:0}
+.workflow-main .filebody .scroll{display:block;width:100%;max-width:100%;min-width:0;overflow:auto;overscroll-behavior-x:contain}
+.workflow-main .filebody table{width:max-content;min-width:100%;max-width:none}
+.workflow-main .filebody .scroll table{table-layout:auto}
+.workflow-main .filebody .scroll th,
+.workflow-main .filebody .scroll td{white-space:nowrap}
+.workflow-main .filebody .scroll td{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.workflow-main .duplicate-review{min-width:0;width:100%;padding:14px;border:1px solid #dce4ef;border-radius:12px;background:#f9fbfe;display:grid;gap:10px}
+.workflow-main .duplicate-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.workflow-main .duplicate-review-head h4{margin:0 0 4px;font-size:14px}
+.workflow-main .duplicate-review-head p{margin:0;color:var(--mute);font-size:12px}
+.workflow-main .duplicate-decision{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#edf3fc;color:#355b8c}
+.workflow-main .duplicate-decision.drop{background:#fff3df;color:#8b5816}
+.workflow-main .duplicate-actions{display:flex;gap:8px;flex-wrap:wrap}
+.workflow-main .duplicate-review details{min-width:0;border-top:1px solid var(--line);padding-top:9px}
+.workflow-main .duplicate-review summary,
+.workflow-main .data-advanced summary,
+.workflow-main .filebody>details summary{cursor:pointer;color:#30445f;font-size:12px;font-weight:650}
+.workflow-main .duplicate-review .scroll{max-height:260px;margin-top:9px;border:1px solid var(--line);border-radius:9px}
+.workflow-main .duplicate-review table{font-size:11px}
+.workflow-main .duplicate-review th{position:sticky;top:0;z-index:1}
+.workflow-main .data-advanced{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.workflow-main .data-advanced[open]{display:grid;gap:12px}
+.workflow-main .data-advanced h4{margin:4px 0}
+.workflow-main .data-advanced .scroll{max-height:360px}
+.workflow-main .data-advanced .edit{min-width:850px}
+.workflow-main .filebody>details:not(.data-advanced){min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.workflow-main .filebody>details:not(.data-advanced)[open]{display:grid;gap:10px}
+.workflow-main .filebody>details:not(.data-advanced) .scroll{max-height:280px}
+.workflow-main .filehead{min-width:0}
+.workflow-main .filehead b{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .workflow-main .filebody{padding:12px}
+ .workflow-main .duplicate-review-head{display:grid}
+}
