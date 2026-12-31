@@ -259,6 +259,17 @@ def job_view(j):
 def get_workflow(w=Wf, s=Db):
     props = s.scalars(select(Proposal).where(Proposal.workflow_id == w.id, Proposal.open).order_by(Proposal.created_at.desc()))
     active = s.scalars(select(Job).where(Job.workflow_id == w.id, Job.status.in_(["queued", "running"])))
+    # Older uploads auto-selected exact-row deduplication. Require a fresh explicit decision.
+    migrated = False
+    for f in W.files(s, w):
+        if f.config.get("dedupe") and not f.config.get("dedupe_approved", False):
+            f.config = {**f.config, "dedupe": None, "dedupe_approved": False}
+            prof = ingest.profile(W.read_blob(f.blob), f.config)
+            prof["suggested_config"] = copy.deepcopy(f.profile.get("suggested_config", f.config))
+            f.profile = prof
+            migrated = True
+    if migrated:
+        s.commit()
     bd = results.build_info(s, w)
     return out({**wf_card(w), "rev": w.rev, "brand": s.get(Brand, w.brand_id).name, "config": w.config, "status": w.status, "final_run_id": w.final_run_id,
                 "files": [{"id": f.id, "name": f.name, "source_name": f.source_name, "rows": f.rows, "config": f.config, "profile": f.profile, "created_at": iso(f.created_at)} for f in W.files(s, w)],
@@ -374,6 +385,19 @@ def duplicate_preview(f=Depends(file_of)):
         "truncated": int(mask.sum()) > len(repeated),
         "decision": f.config.get("dedupe") or "keep",
     })
+
+@app.post(API + "/workflows/{wid}/files/{fid}/retag")
+def retag_file(f=Depends(file_of), w=Wf, u=Usr, s=Db):
+    df = W.read_blob(f.blob)
+    cfg = ingest.suggest(f.source_name or f.name, df)
+    prof = ingest.profile(df, cfg)
+    prof["suggested_config"] = copy.deepcopy(cfg)
+    f.config = cfg
+    f.profile = prof
+    W.touch(w, "data", "File tags reset to automatic suggestions")
+    W.record(s, w, u.name, "data", f"Reset tags for {f.name} to Beacon suggestions")
+    s.commit()
+    return {}
 
 @app.put(API + "/workflows/{wid}/files/{fid}")
 def put_file(config: dict = Body(), reason: str = Body(""), f=Depends(file_of), w=Wf, u=Usr, s=Db):
