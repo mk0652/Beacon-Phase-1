@@ -50,97 +50,42 @@ The score is 40% statistical, 30% business sense and 30% benchmark. Parts with n
 
 ## 2. The AI agents
 
-### Set up OpenAI
+### Set up Google Gemini
 
-1. Create a key at https://platform.openai.com/api-keys, in a project with billing on. Give the project a monthly budget.
-2. Set `OPENAI_API_KEY` on the server and restart. Never put a key in a file that goes into Git.
-3. Open any stage. The agent panel shows the status, and the model in use.
+The current application implements the Google Gemini provider. It does not currently implement the OpenAI or Anthropic adapters described in older versions of this guide.
 
-| The panel says | Meaning |
-|---|---|
-| OpenAI Connected | The key and model were checked with OpenAI, or a run just worked. Rechecked every few minutes |
-| OpenAI Configured | A key is set, but the check could not confirm it. Restricted keys can cause this. Agents still run |
-| AI Service Unavailable | OpenAI refused or did not answer. The reason is shown, and you can still try again |
-| AI Provider Not Configured, Rule-Based Checks Active | No usable key. The reason is shown |
-
-While an agent works, the panel shows each step. Afterwards it lists the checks that were run, which ones failed, the model, tokens and time.
-
-### Settings
+1. Create an API key in Google AI Studio.
+2. Set `GEMINI_API_KEY` on the server. Never commit a real key or put it in frontend code.
+3. Set `LLM_PROVIDER=gemini` and, optionally, `GEMINI_MODEL=gemini-2.5-flash`.
+4. Restart or redeploy the service, then open a workflow stage and check the agent status.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `LLM_PROVIDER` | `openai` | `openai` or `anthropic` |
-| `OPENAI_API_KEY` | none | Turns the agents on |
-| `OPENAI_MODEL` | `gpt-6.2-sol` | Any OpenAI model with the Responses API and function calling |
-| `OPENAI_REASONING_EFFORT` | `medium` | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, or `off` |
-| `LLM_MAX_TOOL_ROUNDS` | `24` | Times the agent may run tools and ask the model again, per request |
-| `LLM_TIMEOUT_SECONDS` | `300` | Wait for each answer |
-| `LLM_MAX_RETRIES` | `2` | Extra attempts after a timeout, rate limit or server error |
-| `LLM_MAX_TOOL_CALLS` | `80` | Tool calls in total, per request |
-| `LLM_MAX_OUTPUT_TOKENS` | `32000` | Longest answer, reasoning included |
-| `BEACON_AGENTS` | `on` | `off` turns the agents off even when a key is set |
+| `LLM_PROVIDER` | `gemini` | The implemented provider. |
+| `GEMINI_API_KEY` | none | Server-side Google AI Studio key. |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model used by the agent. |
+| `LLM_MAX_TOOL_ROUNDS` | `24` | Maximum model/tool rounds per request. |
+| `LLM_MAX_TOOL_CALLS` | `80` | Maximum tool calls per request. |
+| `LLM_TIMEOUT_SECONDS` | `300` | Timeout for an individual provider call. |
+| `LLM_MAX_RETRIES` | `2` | Extra attempts after retryable provider failures. |
+| `LLM_MAX_OUTPUT_TOKENS` | `32000` | Maximum output tokens per answer. |
+| `BEACON_AGENTS` | `on` | Set to `off` to disable model-backed agents. |
 
-With two retries, a call that keeps timing out can take three times `LLM_TIMEOUT_SECONDS` before you see the error.
+The agent panel reports whether Gemini is connected, configured, unavailable or not configured. A successful run updates the connection status. A failed AI run does not apply any setting changes. You can retry, continue manually, or explicitly run the fixed rule-based checks.
 
-### Which model
+### Rate limits and failure handling
 
-`gpt-6.2-sol` is the default because OpenAI describes it as its go-to model for everyday work and agents, it supports the Responses API and function calling, and it costs a quarter of the flagship's input price.
+Gemini quota and rate-limit errors are reported as provider errors. The provider retries retryable failures up to `LLM_MAX_RETRIES`, with a short backoff. Keep agent requests focused and avoid launching multiple runs against the same workflow. If quota is exhausted, wait for the quota window to reset or review the project's Google AI Studio limits. Rule-based checks remain available and do not require a model key.
 
-| Model | Input / output, per million tokens | Use it when |
-|---|---|---|
-| `gpt-6.3-astra` | $8 / $40 | Recommendations need deeper reasoning |
-| `gpt-6.2-sol` | $2 / $10 | Default |
-| `gpt-6.1-terra` | $1 / $5 | Cost matters more |
-| `gpt-6-luna` | $0.10 / $0.50 | Trying things out |
+### Approvals and data handling
 
-**Reasoning effort depends on the model.** `gpt-6.2-sol` and `gpt-6.3-astra` take `low` to `max` and `gpt-6.2-sol` rejects `none`. `gpt-6.1-terra` and `gpt-6-luna` also take `none`. Older models without reasoning reject the setting, so use `off`, which leaves it out. If a model rejects the effort you chose, the panel says so and names the variable to change.
+The agent can inspect workflow context and call server-side tools, but it cannot directly apply proposed settings. Proposals remain pending until a person accepts, edits or rejects them. Accepted changes are written to workflow history.
 
-Prices and models as of December 2026. Check [OpenAI's models page](https://developers.openai.com/api/docs/models), [the gpt-6.2-sol page](https://developers.openai.com/api/docs/models/gpt-6.2-sol) and [the reasoning guide](https://developers.openai.com/api/docs/guides/reasoning) before you change them.
+The provider receives the agent instructions, the stage context returned by Beacon tools, user prompts and tool results. Do not upload confidential client data unless the data handling terms and your client agreement permit processing through the configured Google service. The API key stays on the server and must never be placed in Git or browser code.
 
-### Cost
+### Provider implementation
 
-An agent sends its instructions, tools and growing history on every round. On the example data we estimate about 60,000 input and 8,000 output tokens for a typical request, or roughly $0.20 on the default model. This is an estimate, not a measured bill. The panel shows real token counts after each run. Higher effort and more rounds cost more. Rule-based checks cost nothing.
-
-To limit spend, set a budget on the OpenAI project, lower `LLM_MAX_TOOL_ROUNDS`, or choose a cheaper model.
-
-### What is sent to OpenAI
-
-- **Sent:** your setup text, questions typed to the agent, column and file names, monthly totals, test results and model results, and up to 30 common values of a column when the agent looks at one.
-- **Hidden:** prescriber and record IDs, names, emails, territories, and free text with many different values.
-- **Never sent:** whole files, passwords, keys or the database address.
-- **Kept by OpenAI:** Beacon asks OpenAI not to store responses (`store=false`). OpenAI says API data is not used for training unless you opt in, and that abuse-monitoring logs can be kept for up to 30 days. See [OpenAI's data controls](https://developers.openai.com/api/docs/guides/your-data). Check this against your client agreements before you upload real client data.
-- **The key** stays on the server. The screens never receive it, and it is removed from logged error text.
-
-### When something goes wrong
-
-A failed run changes no settings. The panel shows the reason and you can try again, work by hand, or run the rule-based checks. Technical details, without keys, are in the server log.
-
-| Problem | What Beacon does |
-|---|---|
-| Timeout, rate limit, server error | Retries, then says what to do |
-| Wrong key, unknown model, unsupported effort, no credit | Names the variable or account setting to fix |
-| Answer cut off, or refused | Stops, and runs none of the tools in that answer |
-| A tool fails, or gets wrong arguments | Tells the model, which can correct itself. The step is marked as failed |
-| Too many rounds or calls | Stops at the limit |
-
-### Without AI
-
-With no key, the panel's button runs the rule-based checks: the same tests with fixed thresholds, no language model, labelled "Rules" in the panel and "fixed rules" in the history. Their proposals need your approval too. Questions in your own words need an agent. When a key is set but a run fails, Beacon does not swap in the rules by itself. You choose to run them.
-
-### How providers fit in
-
-| File in `backend/agents/` | Job |
-|---|---|
-| `core.py` | The agent loop, limits and tool checks. Names no provider |
-| `definitions.py`, `tools.py` | What each agent is told, and the functions it may use |
-| `providers/base.py` | What every provider must offer, and the shared list of error types |
-| `providers/openai.py` | Responses API with function calling |
-| `providers/anthropic.py` | Optional Claude adapter |
-| `providers/factory.py` | Reads `LLM_PROVIDER`, and works out the status shown on screen |
-
-**To use Claude instead:** change the Dockerfile to copy and install `requirements-anthropic.txt` as well as `requirements.txt`, then set `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`. `ANTHROPIC_MODEL` and `ANTHROPIC_EFFORT` are optional. The default model, `claude-opus-5-6`, needs 30-day data retention on the account. If it declines a request, the call falls back to another Claude model.
-
-**To add another provider:** write one class like `OpenAIProvider` and list it in `factory.py`. The agents, tools, approvals and screens stay the same.
+`backend/agents/providers/gemini.py` implements Gemini calls. `backend/agents/providers/factory.py` selects the provider named by `LLM_PROVIDER`. The agent loop, tool definitions, approvals and screens are provider-independent, but only Gemini is currently registered in the provider factory. OpenAI and Anthropic are not currently supported by this repository's runtime.
 
 ## 3. Deploy
 
@@ -152,7 +97,7 @@ The app is one container and one Postgres database. Everything you upload is sto
 
 1. Push the contents of this folder to a **private** Git repository, with `render.yaml` at the top level.
 2. In Render choose **New**, then **Blueprint**, and connect the repository.
-3. Paste your OpenAI key when it asks for `OPENAI_API_KEY`, then choose **Deploy Blueprint**.
+3. Add your Google AI Studio key as `GEMINI_API_KEY` in Render, then choose **Deploy Blueprint**.
 4. When the `beacon` service is live, copy `SETUP_CODE` from its **Environment** page.
 5. Open the service's address and create the first administrator with that code.
 6. Start a workflow, load the example data, and choose **Get recommendations** once to confirm that the agents work.
@@ -165,9 +110,9 @@ What to expect on the free plan:
 - **One job runs at a time**, and each upload can be up to 30 MB. Files much bigger than the example data may run out of memory.
 - **The database lasts 30 days.** Render then locks it, and deletes it 14 days later unless you upgrade.
 
-OpenAI usage is billed by OpenAI and is not part of Render's free plan. See Render's [free plan limits](https://render.com/docs/free).
+Gemini API usage and quotas are governed by your Google AI Studio project and are separate from Render's free plan. See Render's [free plan limits](https://render.com/docs/free).
 
-To move off the free plan, change the two `plan` lines in `render.yaml`. `1c-2g` for the service and `0.1c-256mb` for the database cost $25 and $6 a month in December 2026, before storage. See [Render's pricing](https://render.com/pricing). To change the OpenAI key later, edit it under Environment. Change the model in `render.yaml`.
+To move off the free plan, change the two `plan` lines in `render.yaml`. `1c-2g` for the service and `0.1c-256mb` for the database cost $25 and $6 a month in December 2026, before storage. See [Render's pricing](https://render.com/pricing). To change the Gemini key later, edit `GEMINI_API_KEY` under Environment. Change the model with `GEMINI_MODEL`.
 
 ### Any other container host
 
@@ -178,12 +123,12 @@ Build the `Dockerfile` and set these, plus the settings in section 2.
 | `DATABASE_URL` | Yes | Postgres address |
 | `JWT_SECRET` | Yes | At least 32 random characters. Changing it signs everyone out |
 | `SETUP_CODE` | Yes | Protects the first administrator account |
-| `OPENAI_API_KEY` | For agents | Turns the agents on |
+| `GEMINI_API_KEY` | For agents | Turns the agents on |
 | `MAX_UPLOAD_MB` | No | 200 by default |
 | `BEACON_WORKERS` | No | Jobs at the same time, 2 by default |
 | `SESSION_HOURS` | No | 12 by default |
 
-Give it at least 512 MB of memory, or 2 GB for several users or larger files, and let it reach `api.openai.com`. Serve it over HTTPS, because the sign-in cookie needs it. Back up the database.
+Give it at least 512 MB of memory, or 2 GB for several users or larger files, and let it reach Google's Gemini API. Serve it over HTTPS, because the sign-in cookie needs it. Back up the database.
 
 Administrators add people and choose which brands each can see under **People and benchmarks**.
 
