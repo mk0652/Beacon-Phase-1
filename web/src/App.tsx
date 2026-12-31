@@ -71,11 +71,19 @@ function Home() {
         <span className="home-kicker">MARKETING INSIGHTS WORKSPACE</span>
         <h1>Understand performance. <span>See what moves it.</span></h1>
         <p className="launch-description">A connected workspace to explore marketing performance, understand what drives results, and turn measurement into confident decisions.</p>
-        <div className="home-destinations">
-          <button className="home-destination launch-insights" onClick={() => setSection("insights")}><span className="destination-icon"><BarChart3 size={22}/></span><span className="destination-copy"><b>Insights</b><small>Explore results, performance trends and recommendations across your measurement portfolio.</small></span><span className="destination-arrow">↗</span></button>
-          <button className="home-destination launch-measure" onClick={() => setSection("measure")}><span className="destination-icon"><Calculator size={22}/></span><span className="destination-copy"><b>Measure</b><small>Create and manage MMM workflows, with MTA and Test &amp; Control pathways planned.</small></span><span className="destination-arrow">↗</span></button>
-        </div>
         <div className="home-footnote"><span/> Built for better marketing decisions</div>
+      </div>
+      <div className="home-destinations launch-destinations" aria-label="Choose a workspace">
+        <button className="home-destination launch-insights" onClick={() => setSection("insights")}>
+          <span className="destination-icon"><BarChart3 size={23}/></span>
+          <span className="destination-copy"><b>Insights</b><small>Explore results, performance trends and recommendations across your measurement portfolio.</small></span>
+          <span className="destination-arrow">↗</span>
+        </button>
+        <button className="home-destination launch-measure" onClick={() => setSection("measure")}>
+          <span className="destination-icon"><Calculator size={23}/></span>
+          <span className="destination-copy"><b>Measure</b><small>Create and manage MMM workflows, with MTA and Test &amp; Control pathways planned.</small></span>
+          <span className="destination-arrow">↗</span>
+        </button>
       </div>
     </section> : <>
     <div className="home-nav">
