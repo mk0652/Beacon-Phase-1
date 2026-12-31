@@ -13,7 +13,7 @@ import Review from "./stages/Review";
 import Setup from "./stages/Setup";
 import { Btn, Empty, Field, Loading, Modal, Note, Progress, Text, Toast, useAct, useAsk, useLoad } from "./ui";
 
-const Logo = () => <span className="logo"><span className="beacon-mark" aria-hidden="true"><i/><i/><i/><em/></span><span className="beacon-word">Beacon</span></span>;
+const Logo = () => <span className="logo"><img className="beacon-logo-svg" src="/beacon-logo.svg" alt="Beacon — Marketing Insights Workspace" /></span>;
 
 export default function App() {
   const [me, setMe] = useState<any>(undefined);
