@@ -230,7 +230,7 @@ def suggest(filename: str, df: pd.DataFrame) -> dict:
         if cols[c]["role"] not in ("ignore",) and cols[c]["role"] != "row_id" and set(words(c)) & {"email", "phone", "address"} and not pd.api.types.is_numeric_dtype(df[c]):
             cols[c].update(role="ignore", why="personal detail, not needed")
     cfg = {"kind": kind, "channel": channel_key(filename) if kind in ("hcp_activity", "dma_activity") or (kind == "combined" and len(roles("activity")) == 1) else None,
-           "columns": cols, "filters": [], "dedupe": None, "split_by": None, "count_rows": False, "fixes": [], "share_spend": None}
+           "columns": cols, "filters": [], "dedupe": None, "dedupe_approved": False, "split_by": None, "count_rows": False, "fixes": [], "share_spend": None}
     # one record per row (calls, programmes): count rows when there is no usable metric
     if kind == "event_details":
         for c in roles("activity"):
