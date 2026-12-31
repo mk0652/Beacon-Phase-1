@@ -712,3 +712,19 @@ table tr:last-child td{border-bottom:0}
  .workflow-main .filebody{padding:12px}
  .workflow-main .duplicate-review-head{display:grid}
 }
+
+
+/* Beacon wordmark: preserve contrast on the dark application shell */
+.logo:has(.beacon-logo-svg){display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:8px 12px;line-height:0;box-shadow:0 2px 8px rgba(8,20,40,.10)}
+.logo .beacon-logo-svg{display:block;width:132px;height:auto;max-height:48px;object-fit:contain}
+.side .logo:has(.beacon-logo-svg){align-self:flex-start;margin:8px 8px 18px;padding:12px 14px;border-radius:12px}
+.side .logo .beacon-logo-svg{width:184px;max-height:66px}
+.top .logo:has(.beacon-logo-svg){padding:7px 10px;border-radius:10px}
+.top .logo .beacon-logo-svg{width:142px;max-height:50px}
+.launch-brand .logo:has(.beacon-logo-svg){padding:12px 16px;border-radius:14px}
+.launch-brand .logo .beacon-logo-svg{width:260px;max-height:92px}
+.signin .logo:has(.beacon-logo-svg){margin:0 0 18px;padding:10px 14px}
+@media(max-width:760px){
+ .side .logo .beacon-logo-svg{width:150px;max-height:54px}
+ .launch-brand .logo .beacon-logo-svg{width:min(220px,70vw);max-height:78px}
+}
