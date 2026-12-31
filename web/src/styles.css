@@ -440,3 +440,31 @@ tbody tr:hover{background:#f8faf8}
 .measure-guidance{border-color:#dce5f0;background:#f7f9fc}
 .guidance-icon{background:#eaf1fa;color:#3569a7}
 .guidance-icon~div b{color:#29496f}
+
+
+/* Consistent Beacon blue system across all internal workspace screens */
+:root{color-scheme:light;--ink:#182238;--mute:#68758a;--line:#e2e7ef;--bg:#f5f7fa;--card:#fff;--blue:#2857a5;--blue-d:#1d4388;--soft:#edf3fc;--nav:#142033;--teal:#5a9bc8}
+body{background:#f5f7fa;color:#182238}
+main,.page,.workspace,.content{color:#182238}
+.card,.panel,.section-card,.filebody,.file,.drop,.modal,.popover,.menu,.table-wrap{border-color:#e2e7ef}
+.card,.panel,.section-card,.modal,.popover,.menu{background:#fff}
+h1,h2,h3,h4,.title,.heading{color:#1c2d49}
+p,.muted,.sub,.hint,small{color:#68758a}
+button.link,.link,.tab.active,.nav-link.active{color:#2857a5}
+.btn.primary,.button.primary,button.primary{background:#2857a5;border-color:#2857a5;color:#fff}
+.btn.primary:hover,.button.primary:hover,button.primary:hover{background:#1d4388;border-color:#1d4388}
+.btn,.button,button.secondary{border-color:#d8e1ed;color:#29496f}
+.btn:hover,.button:hover,button.secondary:hover{background:#edf3fc;border-color:#b8cbe4}
+input,select,textarea,.input{border-color:#dce4ef;background:#fff;color:#182238}
+input:focus,select:focus,textarea:focus,.input:focus{outline-color:#6d98d0;border-color:#6d98d0}
+.drop{background:#f8faff;border:1.5px dashed #b9cbe1;color:#2857a5}
+.drop.over,.drop:hover{background:#edf3fc;border-color:#5e88bf}
+.tag,.chip,.pill{background:#edf3fc;border-color:#dce6f3;color:#355b8c}
+.note,.notice{border-color:#dce6f3;background:#f5f8fc;color:#405775}
+.note.warn,.notice.warn{background:#fff8ed;border-color:#f1dfbd;color:#80602d}
+.note.error,.notice.error{background:#fff1f1;border-color:#f0d1d1;color:#9b4545}
+.progress,.progress-track{background:#e8edf4}
+.progress>span,.progress-fill{background:#3974b8}
+table th{background:#f2f5f9;color:#52657e;border-color:#e2e7ef}
+table td{border-color:#e9edf3;color:#34445c}
+.filehead:hover,.row-hover:hover{background:#f5f8fc}
