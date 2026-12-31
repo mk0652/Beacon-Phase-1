@@ -11,7 +11,7 @@ import Models from "./stages/Models";
 import Results from "./stages/Results";
 import Review from "./stages/Review";
 import Setup from "./stages/Setup";
-import { Btn, Empty, Field, Loading, Modal, Note, Progress, Select, Text, Toast, useAct, useAsk, useLoad } from "./ui";
+import { Btn, Empty, Field, Loading, Modal, Note, Progress, Text, Toast, useAct, useAsk, useLoad } from "./ui";
 
 const Logo = () => <span className="logo"><i /><i /><i />Beacon</span>;
 
