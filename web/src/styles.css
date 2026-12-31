@@ -516,3 +516,26 @@ input:focus,select:focus,textarea:focus{border-color:#6d98d0;box-shadow:0 0 0 3p
 .upload-state.ready{background:#dcfce7;color:#166534}
 .upload-state.failed{background:#fee2e2;color:#991b1b}
 @media(max-width:720px){.file-state{margin-left:0}.file .filehead{flex-wrap:wrap}}
+
+/* Landing hero preview: contained, aligned and presentation-ready */
+.home-launch{max-width:1360px;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);padding:38px 24px 48px;overflow:hidden}
+.launch-copy{max-width:620px;min-width:0}
+.launch-brand{margin-bottom:46px}
+.launch-visual{min-width:0;width:100%;min-height:0;padding:34px 24px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e1e9e4;border-radius:24px;background:linear-gradient(145deg,#f9fbf9 0%,#edf4ef 100%);box-shadow:0 16px 44px #183b2d0d}
+.launch-glow{width:88%;height:82%;filter:blur(34px);opacity:.55}
+.launch-panel{width:100%;max-width:560px;min-width:0;padding:25px 26px 19px;transform:none;border-radius:16px;border-color:#e0e8e2;background:#fff;box-shadow:0 14px 38px #19392d12}
+.launch-panel:before{display:none}
+.launch-panel-head{padding-bottom:15px}
+.launch-panel-brand{display:flex;align-items:center;gap:8px;color:#244d43;font-size:12px;letter-spacing:.12em}
+.launch-panel-brand-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(145deg,#24439c,#56cbf5);color:#fff;font-size:14px;font-weight:800;letter-spacing:-.04em}
+.launch-preview-tag{font-size:8px;letter-spacing:.1em}
+.launch-panel-title{padding:23px 2px 18px}
+.launch-panel-title b{font-size:clamp(22px,2.1vw,28px);line-height:1.12}
+.launch-chart{padding:15px 16px 12px}
+.launch-chart-bars{height:124px;gap:clamp(7px,1.1vw,13px)}
+.launch-modules{gap:10px;margin-top:12px}
+.launch-modules>div{min-width:0}
+.launch-panel-foot{margin-top:15px}
+.launch-float{display:none}
+@media(max-width:980px){.home-choice.home-launch{grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 18px 40px}.launch-copy{max-width:720px}.launch-visual{width:100%;max-width:720px;min-height:0;margin:0 auto;padding:26px}.launch-panel{max-width:620px}}
+@media(max-width:620px){.home-choice.home-launch{padding:18px 2px 30px}.launch-brand{margin-bottom:26px}.launch-visual{padding:12px;border-radius:17px}.launch-panel{padding:16px 14px 13px}.launch-chart-bars{height:92px}.launch-panel-title{padding:17px 2px 13px}.launch-modules>div{padding:8px}.launch-panel-foot{font-size:6.5px}}
