@@ -468,3 +468,30 @@ input:focus,select:focus,textarea:focus,.input:focus{outline-color:#6d98d0;borde
 table th{background:#f2f5f9;color:#52657e;border-color:#e2e7ef}
 table td{border-color:#e9edf3;color:#34445c}
 .filehead:hover,.row-hover:hover{background:#f5f8fc}
+
+/* Final brand pass: remove legacy green styling from the internal MMM workspace */
+:root{--ink:#182238;--mute:#68758a;--line:#e2e7ef;--bg:#f5f7fa;--card:#fff;--blue:#2857a5;--blue-d:#1d4388;--soft:#edf3fc;--nav:#142033;--teal:#5a9bc8}
+input:focus,select:focus,textarea:focus{border-color:#6d98d0;box-shadow:0 0 0 3px #6d98d018}
+.btn:hover:not(:disabled){background:#f1f5fa;border-color:#b9cbe0}
+.btn.primary{background:#2857a5;border-color:#2857a5;color:#fff}
+.btn.primary:hover:not(:disabled){background:#1d4388;border-color:#1d4388}
+.logo i{background:#8db8eb}.logo i:nth-child(3){background:#c6e5ff}
+.side{background:#142033}
+.side [aria-current]{background:#263c5d;box-shadow:inset 2px 0 #8eb9ed}
+.dot.approved{background:#9fc4e7;border-color:#9fc4e7;color:#18304d}
+.agent>header svg{color:#2857a5}
+.msg.user{background:#edf3fc;border-color:#dce6f3}
+.prop{border-color:#cbd9ed}.prop>header{background:#f0f5fc}
+.note{background:#edf3fa}.note.good{background:#edf5f9}
+.approved{color:#285f91}
+.drop{border-color:#b9cbe1;color:#5f7591;background:#f8faff}
+.drop b{color:#29496f}.drop:hover,.drop.over{background:#edf3fc;border-color:#5c85bb}
+.tag.final{background:#e8f0fa;color:#28557f}
+.meter i{background:#5a91c7}
+.msg code{color:#365477}
+.score u{background:#2857a5}
+.rate.pass{background:#e8f1fa;color:#28557f}
+.progress b{background:#3974b8}
+.toggle input:checked+i{background:#3974b8}
+.chips [aria-pressed=true]{background:#edf3fc;border-color:#2857a5;color:#2857a5}
+.side .dot.approved{background:#9fc4e7;border-color:#9fc4e7;color:#18304d}
