@@ -68,9 +68,9 @@ function Home() {
     {section === null ? <section className="home-choice home-launch" aria-label="Choose a workspace">
       <div className="launch-copy">
         <div className="launch-brand"><Logo /><span className="launch-brand-line"/></div>
-        <span className="home-kicker">MARKETING MEASUREMENT, CONNECTED</span>
-        <h1>Make every marketing decision <span>more measurable.</span></h1>
-        <p className="launch-description">One connected workspace to understand performance, build rigorous measurement, and turn evidence into action.</p>
+        <span className="home-kicker">MARKETING INSIGHTS WORKSPACE</span>
+        <h1>Understand performance. <span>See what moves it.</span></h1>
+        <p className="launch-description">A connected workspace to explore marketing performance, understand what drives results, and turn measurement into confident decisions.</p>
         <div className="home-destinations">
           <button className="home-destination launch-insights" onClick={() => setSection("insights")}><span className="destination-icon"><BarChart3 size={22}/></span><span className="destination-copy"><b>Insights</b><small>Explore results, performance trends and recommendations across your measurement portfolio.</small></span><span className="destination-arrow">↗</span></button>
           <button className="home-destination launch-measure" onClick={() => setSection("measure")}><span className="destination-icon"><Calculator size={22}/></span><span className="destination-copy"><b>Measure</b><small>Create and manage MMM workflows, with MTA and Test &amp; Control pathways planned.</small></span><span className="destination-arrow">↗</span></button>
@@ -81,12 +81,12 @@ function Home() {
         <div className="launch-glow"/>
         <div className="launch-panel">
           <div className="launch-panel-head"><Logo/><span className="launch-preview-tag">MEASUREMENT WORKSPACE</span></div>
-          <div className="launch-panel-title"><small>YOUR MARKETING, IN FOCUS</small><b>From data to decisions.</b><span>Measure impact. Find opportunity. Move forward.</span></div>
+          <div className="launch-panel-title"><small>YOUR MARKETING, IN FOCUS</small><b>Marketing, in focus.</b><span>Connect performance, measurement and action.</span></div>
           <div className="launch-chart"><div className="launch-chart-label"><span>CHANNEL PERFORMANCE</span><b>Illustrative view</b></div><div className="launch-chart-bars"><i/><i/><i/><i/><i/><i/><i/></div><div className="launch-chart-axis"><span>PAID MEDIA</span><span>OWNED</span><span>FIELD</span><span>OTHER</span></div></div>
           <div className="launch-modules"><div><span className="module-symbol"><BarChart3 size={16}/></span><b>Insights</b><small>Performance intelligence</small></div><div><span className="module-symbol"><Calculator size={16}/></span><b>Measure</b><small>MMM workflows</small></div></div>
-          <div className="launch-panel-foot"><span className="launch-pulse"/> BEACON / MARKETING INTELLIGENCE <span>01</span></div>
+          <div className="launch-panel-foot"><span className="launch-pulse"/> BEACON / MARKETING INSIGHTS <span>01</span></div>
         </div>
-        <div className="launch-float launch-float-top"><span className="float-dot"/> END-TO-END MEASUREMENT</div>
+        <div className="launch-float launch-float-top"><span className="float-dot"/> MARKETING INSIGHTS WORKSPACE</div>
         <div className="launch-float launch-float-bottom"><b>One workspace.</b><span>Multiple ways to move forward.</span></div>
       </div>
     </section> : <>
