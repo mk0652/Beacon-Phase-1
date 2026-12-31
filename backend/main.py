@@ -358,6 +358,23 @@ def preview(f=Depends(file_of), column: str | None = None):
     return out({"columns": list(df.columns), "rows": df.head(50).astype(object).where(df.head(50).notna(), None).astype(object).map(lambda v: str(v) if isinstance(v, pd.Timestamp) else v).values.tolist()})
 
 
+@app.get(API + "/workflows/{wid}/files/{fid}/duplicates")
+def duplicate_preview(f=Depends(file_of)):
+    df = W.read_blob(f.blob)
+    mask = df.duplicated(keep=False)
+    rows_to_drop = int(df.duplicated(keep="first").sum())
+    repeated = df.loc[mask].head(40)
+    return out({
+        "duplicate_groups": int(df.loc[mask].drop_duplicates().shape[0]),
+        "duplicate_rows": int(mask.sum()),
+        "rows_to_drop": rows_to_drop,
+        "total_rows": int(len(df)),
+        "columns": list(df.columns),
+        "rows": [{"row_number": int(i) + 1, "values": [None if pd.isna(v) else str(v) if isinstance(v, pd.Timestamp) else v for v in row]} for i, row in zip(repeated.index, repeated.astype(object).values.tolist())],
+        "truncated": int(mask.sum()) > len(repeated),
+        "decision": f.config.get("dedupe") or "keep",
+    })
+
 @app.put(API + "/workflows/{wid}/files/{fid}")
 def put_file(config: dict = Body(), reason: str = Body(""), f=Depends(file_of), w=Wf, u=Usr, s=Db):
     W.set_file_config(s, w, f, config, u.name, reason); s.commit()
