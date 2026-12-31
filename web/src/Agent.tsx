@@ -1,4 +1,4 @@
-import { Bot, Check, ChevronDown, Pencil, Send, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { Bot, Check, Pencil, Send, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api, describe, nice, when } from "./api";
 import { Btn, Note, Progress, useAct, useLoad } from "./ui";
