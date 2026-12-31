@@ -53,7 +53,7 @@ function Password({ close }: any) {
 
 function Home() {
   const [d, err, again] = useLoad(() => api("/home"), []);
-  const [section, setSection] = useState<"insights" | "measure">("insights");
+  const [section, setSection] = useState<"insights" | "measure" | null>(null);
   const [measure, setMeasure] = useState<"mmm" | "mta" | "test-control" | "existing" | null>(null);
   const [open, setOpen] = useState<any>(null); const [old, setOld] = useState(false);
   const { act } = useAct();
@@ -65,9 +65,14 @@ function Home() {
   const reviewCount = d.workflows.filter((w: any) => !w.archived && w.stale.length > 0).length;
   const mmmWorkflows = d.workflows.filter((w: any) => !w.archived);
   return <>
-    <div className="home-nav" role="tablist" aria-label="Beacon sections">
-      <button role="tab" aria-selected={section === "insights"} onClick={() => { setSection("insights"); setMeasure(null); }}>Insights</button>
-      <button role="tab" aria-selected={section === "measure"} onClick={() => { setSection("measure"); setMeasure(null); }}>Measure</button>
+    {section === null ? <section className="home-choice" aria-label="Choose a workspace">
+      <button onClick={() => setSection("insights")}>Insights</button>
+      <button onClick={() => setSection("measure")}>Measure</button>
+    </section> : <>
+    <div className="home-nav">
+      <button onClick={() => { setSection(null); setMeasure(null); }}>← Back</button>
+      <button aria-current={section === "insights" ? "page" : undefined} onClick={() => { setSection("insights"); setMeasure(null); }}>Insights</button>
+      <button aria-current={section === "measure" ? "page" : undefined} onClick={() => { setSection("measure"); setMeasure(null); }}>Measure</button>
     </div>
     {section === "insights" ? <>
       <div className="hero"><div><h1>Insights</h1><p>Your marketing mix modelling workspace. Review model progress and continue an existing analysis or start a new run.</p></div><Btn kind="primary" icon={<Plus size={16} />} onClick={() => { setSection("measure"); setMeasure("mmm"); }}>Run model</Btn></div>
@@ -96,6 +101,7 @@ function Home() {
       </div>}
     </section>}
     {open && <NewWorkflow d={d} start={open} close={() => setOpen(null)} />}
+    </>}
   </>;
 }
 function NewWorkflow({ d, start, close }: any) {
