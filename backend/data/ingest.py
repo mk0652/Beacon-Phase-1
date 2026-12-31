@@ -277,8 +277,6 @@ def suggest(filename: str, df: pd.DataFrame) -> dict:
                 cols[c].update(role="ignore", why="total cost repeated on each row, so summing it would overstate spend" if rep[c] and not rep[keep[0]] else f"{keep[0]} is used as the spend")
             elif rep[c] and c not in alloc:
                 cfg["share_spend"] = rep[c]; cols[c]["why"] = f"one cost per {rep[c]}, shared equally over its rows"
-    if df.duplicated().any() and not cfg["dedupe"]:
-        cfg["dedupe"] = "__row__"
     if kind in ("sales", "combined"):
         s = {("_".join(words(c))): c for c in roles("sales")}
         t = next((c for k, c in s.items() if k.endswith("trx") or k.startswith("trx")), None)
@@ -343,7 +341,7 @@ def profile(df: pd.DataFrame, cfg: dict) -> dict:
         cols.append(info)
     dup = int(df.duplicated().sum())
     if dup:
-        issues.append({"level": "warn", "text": f"{dup:,} exact duplicate rows" + (", dropped on load." if cfg.get("dedupe") else ", currently kept.")})
+        issues.append({"level": "warn", "text": f"{dup:,} exact duplicate rows" + (", marked to drop when the dataset is built." if cfg.get("dedupe") else ", currently kept.")})
     for f in cfg.get("filters", []):
         k = int((~df[f["column"]].isin(f["keep"])).sum())
         if k:
