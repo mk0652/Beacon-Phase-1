@@ -387,3 +387,56 @@ tbody tr:hover{background:#f8faf8}
 .launch-brand .logo .beacon-logo-svg{width:min(100%,230px);max-height:78px}
 .launch-panel-head .logo .beacon-logo-svg{width:112px;max-height:38px}
 .signin .logo .beacon-logo-svg{width:180px;max-height:65px}
+
+
+/* Brand correction: align the application chrome and accents to the supplied blue Beacon logo */
+:root{--ink:#182238;--mute:#68758a;--line:#e2e7ef;--bg:#f5f7fa;--card:#fff;--blue:#2857a5;--blue-d:#1d4388;--soft:#edf3fc;--nav:#142033;--teal:#5a9bc8}
+.top{background:#142033;border-bottom:1px solid #26364d}
+.top .logo{display:inline-flex;align-items:center;padding:5px 10px;border-radius:8px;background:#f7f8fa}
+.top .logo .beacon-logo-svg{width:126px;max-height:42px}
+.launch-brand .logo .beacon-logo-svg{width:min(100%,250px);max-height:90px}
+.launch-copy .home-kicker{color:#416c9e}
+.launch-copy h1{color:#172b49}
+.launch-copy h1 span{color:#3269ad}
+.launch-description{color:#68788e}
+.home-launch .home-destination{border-color:#dfe6ef;box-shadow:0 5px 18px #1c365510}
+.home-launch .home-destination:hover{border-color:#9bb7dc;box-shadow:0 12px 28px #1c4c8518}
+.home-launch .destination-icon{background:#edf3fc;color:#2857a5}
+.home-launch .destination-copy b{color:#1c3c68}
+.home-launch .destination-copy small{color:#718098}
+.home-launch .destination-arrow{color:#3269ad}
+.launch-glow{background:radial-gradient(ellipse,#c8daf0b8 0%,#e1eaf570 43%,#eef4ff00 72%)}
+.launch-panel{border-color:#dce5f0;background:linear-gradient(150deg,#fff 0%,#fbfcfe 58%,#edf3fa 100%);box-shadow:0 30px 75px #1b36551b,0 5px 18px #1b36550d}
+.launch-panel-head{border-bottom-color:#e6ebf2}
+.launch-panel-head .logo{padding:3px 6px;border-radius:6px;background:#f7f8fa}
+.launch-panel-head .logo .beacon-logo-svg{width:112px;max-height:40px}
+.launch-preview-tag,.launch-panel-title small{color:#5579a5}
+.launch-panel-title b{color:#1c3558}
+.launch-panel-title>span{color:#7b899c}
+.launch-chart{border-color:#e2e9f2}
+.launch-chart-label{color:#71839b}
+.launch-chart-bars{background:repeating-linear-gradient(to bottom,transparent 0,transparent 32px,#edf2f8 33px)}
+.launch-chart-bars i{background:linear-gradient(180deg,#83b5e3,#3269ad);box-shadow:0 3px 8px #2857a526}
+.launch-chart-axis{color:#9aa8ba}
+.launch-modules>div{border-color:#e2e9f2}
+.module-symbol{background:#edf3fc;color:#2857a5}
+.launch-modules b{color:#29496f}.launch-modules small{color:#8a98aa}
+.launch-panel-foot{border-top-color:#e5ebf3;color:#8190a4}
+.launch-float{border-color:#dce5f0;box-shadow:0 12px 28px #1b365515;color:#58718f}
+.launch-float-bottom b{color:#254a7a}.launch-float-bottom span{color:#8391a4}
+.launch-pulse,.float-dot{background:#4b9b85;box-shadow:0 0 0 4px #4b9b8520}
+.insights-hero{background:linear-gradient(112deg,#172b49 0%,#203e64 58%,#2e5b88 100%)}
+.insights-hero .section-eyebrow{color:#bfd3eb}
+.insights-hero-actions .btn.primary{background:#e5edf8;border-color:#e5edf8;color:#1d416f}
+.measure-hero{background:linear-gradient(110deg,#e9eff7,#f3f6fa 65%,#e7eef7);border-color:#dce5f0}
+.measure-hero h1{color:#1b365b}
+.measure-hero p{color:#65768d}
+.measure-hero-aside{border-color:#d4dfec;background:#ffffffb8}
+.aside-label{color:#5579a5}.measure-hero-aside b{color:#284b76}
+.method-icon{background:#edf3fc;color:#2857a5}
+.method-status.ready{background:#eaf2f9;color:#35658e}
+.method-tags i{color:#5e718c;background:#f2f5f9;border-color:#e5ebf2}
+.method-cta{color:#2857a5}
+.measure-guidance{border-color:#dce5f0;background:#f7f9fc}
+.guidance-icon{background:#eaf1fa;color:#3569a7}
+.guidance-icon~div b{color:#29496f}
