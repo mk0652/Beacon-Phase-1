@@ -80,14 +80,12 @@ function Home() {
       <div className="launch-visual" aria-label="Beacon marketing measurement workspace preview">
         <div className="launch-glow"/>
         <div className="launch-panel">
-          <div className="launch-panel-head"><Logo/><span className="launch-preview-tag">MEASUREMENT WORKSPACE</span></div>
+          <div className="launch-panel-head"><span className="launch-panel-brand"><span className="launch-panel-brand-mark">B</span><b>BEACON</b></span><span className="launch-preview-tag">MEASUREMENT OVERVIEW</span></div>
           <div className="launch-panel-title"><small>YOUR MARKETING, IN FOCUS</small><b>Marketing, in focus.</b><span>Connect performance, measurement and action.</span></div>
           <div className="launch-chart"><div className="launch-chart-label"><span>CHANNEL PERFORMANCE</span><b>Illustrative view</b></div><div className="launch-chart-bars"><i/><i/><i/><i/><i/><i/><i/></div><div className="launch-chart-axis"><span>PAID MEDIA</span><span>OWNED</span><span>FIELD</span><span>OTHER</span></div></div>
           <div className="launch-modules"><div><span className="module-symbol"><BarChart3 size={16}/></span><b>Insights</b><small>Performance intelligence</small></div><div><span className="module-symbol"><Calculator size={16}/></span><b>Measure</b><small>MMM workflows</small></div></div>
           <div className="launch-panel-foot"><span className="launch-pulse"/> BEACON / MARKETING INSIGHTS <span>01</span></div>
         </div>
-        <div className="launch-float launch-float-top"><span className="float-dot"/> MARKETING INSIGHTS WORKSPACE</div>
-        <div className="launch-float launch-float-bottom"><b>One workspace.</b><span>Multiple ways to move forward.</span></div>
       </div>
     </section> : <>
     <div className="home-nav">
