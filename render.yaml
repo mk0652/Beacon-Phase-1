@@ -23,13 +23,11 @@ services:
       - key: MAX_UPLOAD_MB
         value: "30"
       - key: LLM_PROVIDER
-        value: openai
-      - key: OPENAI_API_KEY
-        sync: false            # you are asked for it when the blueprint is created. Never write it in this file
-      - key: OPENAI_MODEL
-        value: gpt-6.2-sol
-      - key: OPENAI_REASONING_EFFORT
-        value: medium
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false            # add the key in Render. Never write it in this file
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
       - key: LLM_MAX_TOOL_ROUNDS
         value: "24"
       - key: LLM_TIMEOUT_SECONDS
